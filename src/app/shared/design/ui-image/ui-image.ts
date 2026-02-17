@@ -57,4 +57,5 @@ export enum ImageType {
   Decor = 'decor',
   Icon = 'icon',
   SmallIcon = 'small_icon',
+  None = 'none',
 }

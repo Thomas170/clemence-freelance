@@ -1,47 +1,112 @@
+/* =========================
+   FONT FACE DECLARATION
+========================= */
+
 @font-face {
-    font-family: 'PatrickHandSC';
-    src: url('../../assets/fonts/PatrickHandSC-Regular.ttf') format('truetype');
+    font-family: 'Cabin';
+    src: url('../../assets/fonts/Cabin/Cabin-VariableFont_wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LibreBaskerville';
+    src: url('../../assets/fonts/Libre_Baskerville/LibreBaskerville-VariableFont_wght.ttf') format('truetype');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* =========================
+   TYPOGRAPHY SYSTEM
+========================= */
+
+:root {
+
+    /* ===== Desktop (>1024px) ===== */
+
+    --font-body: 18px;
+    --font-body-small: 16px;
+
+    --font-h1: 48px;
+    --font-h2: 36px;
+    --font-h3: 28px;
+
+    --font-big-text: 22px;
+
+    --line-height-base: 1.6;
+}
+
+
+/* =========================
+   Responsive (<1024px)
+========================= */
+
+@media (max-width: 1024px) {
+    :root {
+
+        --font-body: 16px;
+        --font-body-small: 14px;
+
+        --font-h1: 28px;
+        --font-h2: 20px;
+        --font-h3: 18px;
+
+        --font-big-text: 14px;
+    }
+}
+
+
+/* =========================
+   GLOBAL DEFAULTS
+========================= */
+
+body {
+    font-family: 'Cabin', sans-serif;
+    font-size: var(--font-body);
+    line-height: var(--line-height-base);
     font-weight: normal;
-    font-display: swap;
 }
 
-@font-face {
-    font-family: 'Nunito';
-    src: url('../../assets/fonts/Nunito-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-display: swap;
+h1 {
+    font-family: 'LibreBaskerville', serif;
+    font-size: var(--font-h1);
+    font-weight: 500;
+    margin: 0;
 }
 
-@font-face {
-    font-family: 'NunitoBold';
-    src: url('../../assets/fonts/Nunito-Bold.ttf') format('truetype');
-    font-weight: normal;
-    font-display: swap;
+h2 {
+    font-family: 'LibreBaskerville', serif;
+    font-size: var(--font-h2);
+    font-weight: 500;
+    margin: 0;
 }
 
-@font-face {
-    font-family: 'Phudu';
-    src: url('../../assets/fonts/Phudu.ttf') format('truetype');
-    font-display: swap;
+h3 {
+    font-family: 'LibreBaskerville', serif;
+    font-size: var(--font-h3);
+    font-weight: 400;
+    margin: 0;
 }
 
-@font-face {
-    font-family: 'SulphurPoint';
-    src: url('../../assets/fonts/SulphurPoint/SulphurPoint-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-display: swap;
+
+/* =========================
+   Utility classes
+========================= */
+
+.big-text {
+    font-size: var(--font-big-text);
+    font-family: 'LibreBaskerville', serif;
+    font-weight: 500;
 }
 
-@font-face {
-    font-family: 'SulphurPoint';
-    src: url('../../assets/fonts/SulphurPoint/SulphurPoint-Bold.ttf') format('truetype');
-    font-weight: bold;
-    font-display: swap;
+.small-text {
+    font-size: var(--font-body-small);
 }
 
-@font-face {
-    font-family: 'SulphurPoint';
-    src: url('../../assets/fonts/SulphurPoint/SulphurPoint-Light.ttf') format('truetype');
-    font-weight: lighter;
-    font-display: swap;
+.italic {
+    font-style: italic;
+    font-weight: 300;
 }

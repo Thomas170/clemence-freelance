@@ -6,7 +6,7 @@ export class UiToasterService {
   private messageSubject = new BehaviorSubject<string | null>(null);
   message$ = this.messageSubject.asObservable();
 
-  show(message: string, duration = 3000) {
+  show(message: string, type = 'info', duration = 3000) {
     this.messageSubject.next(message);
 
     setTimeout(() => {

@@ -1,10 +1,12 @@
 :root {
-    --design-default: #393535;
-    --design-primary: #9D585C;
-    --design-primary-hover: #8f4448;
-    --design-secondary: #C292B2;
-    --design-secondary-hover: #c473a9;
-
-    --design-background: #F6D5C4;
-    --design-info: #faede6;
+    --design-default: #000000;
+    --design-grey: #4C3D2D;
+    --design-grey-hover: #36210b;
+    --design-primary: #FFB8EF;
+    --design-primary-hover: #fca2e7;
+    --design-secondary: #FFEA7B;
+    --design-secondary-hover: #ffe14b;
+    --design-background: #FFFAF2;
+    --design-background-footer: #E7E1D0;
+    --design-hightlight: #FFE97E;
 }

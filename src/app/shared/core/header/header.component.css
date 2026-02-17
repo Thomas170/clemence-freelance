@@ -1,25 +1,33 @@
 :host {
+    margin-bottom: 20px;
     display: flex;
     align-items: center;
-    background-color: var(--design-background);
     height: 100px;
 
-    .title {
-        font-size: 32px;
-        font-family: 'Phudu', sans-serif;
-        font-weight: lighter;
-        text-decoration: none;
-        width: 110px;
-        color: var(--design-primary);
-        margin-left: 32px;
-        line-height: 30px;
+    .logo {
+        width: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
+        margin-left: -10px;
     }
 
     .links {
         margin-left: auto;
-        margin-right: 8%;
+        margin-right: 0;
         display: flex;
-        gap: 40px;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .contact {
+        margin-left: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .links {
+            display: none;
+        }
     }
 }

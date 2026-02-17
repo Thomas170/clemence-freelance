@@ -1,0 +1,58 @@
+:host {
+    background-color: black;
+    border-radius: 16px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    height: 600px;
+
+    .title {
+        font-family: "LibreBaskerville", "sans-serif";
+        color: white;
+        font-weight: 100;
+        margin: 0;
+        line-height: 100%;
+    }
+
+    .subtitle {
+        font-family: "LibreBaskerville", "sans-serif";
+        font-style: italic;
+        color: var(--design-primary);
+        font-weight: 100;
+        margin: 0;
+    }
+
+    .background {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        opacity: 0.6;
+    }
+
+    .content {
+        position: relative;
+        z-index: 1;
+        margin-left: 80px;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .description {
+        color: white;
+        width: 40%;
+        font-weight: lighter;
+        margin: 0;
+        margin-top: 24px;
+    }
+
+    @media (max-width: 1024px) {
+        height: 320px;
+        
+        .content {
+            margin-left: 20px;
+        }
+    }
+}

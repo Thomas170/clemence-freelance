@@ -1,19 +1,21 @@
 .ui-button {
-    background-color: var(--design-secondary);
-    padding: 1rem 2rem;
-    border-radius: 4px;
+    background-color: var(--design-primary);
+    padding: 8px 24px;
+    width: fit-content;
+    border-radius: 100px;
     border: none;
     box-shadow: 2px 2px 4px rgba(58, 58, 58, 0.25);
-    color: white;
-    font-family: 'Phudu', sans-serif;
-    font-size: 1.2rem;
+    color: var(--design-grey);
+    font-family: 'Cabin', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
     text-decoration: none;
     transition: all 0.3s ease;
 
     &:hover {
-        background-color: var(--design-secondary-hover);
+        background-color: var(--design-primary-hover);
         box-shadow: 2px 2px 4px rgba(58, 58, 58, 0.3);
-        transform: scale(1.01);
+        transform: scale(1.03);
         cursor: pointer;
     }
 }

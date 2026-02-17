@@ -1,76 +1,118 @@
-<ui-page-layout title="Mes services">
-    <h2 uiTitle hasBackground size="large">Gestion de Projets événementiels</h2>
+<ui-page-layout>
+    <ui-decor backgroundImage="services-background" imageAlt="Clémence services">
+        <ng-container card-title>Mes services,</ng-container>
+        <ng-container card-subtitle>événementiel et communication</ng-container>
+    </ui-decor>
 
-    <ui-highlight>
+    <h2 uiTitle>
+        Gestion de projets <span class="highlight-yellow italic">événementiel</span>
+    </h2>
+
+    <ui-info>
         Un événement réussi, c'est d'abord une histoire que l'on fait vivre : un message, une émotion, une expérience partagée.
         Je vous accompagne du brief au jour J pour un moment mémorable — sans stress, sans imprévu ingérable, sans perte de temps.
-    </ui-highlight>
+    </ui-info>
 
-    <div class="cards-container">
-        <ui-card title="Avant l'événement : construire les bases solides" image="service_event_step1" isRowIcon>
-            <ul>
-                <li>Compréhension de vos besoins, de vos objectifs et de votre public</li>
-                <li>Proposition conceptuelle et ligne directrice de l'événement</li>
-                <li>Coordination des prestataires et gestion logistique</li>
-                <li>Élaboration du planning et suivi du budget</li>
-            </ul>
-        </ui-card>
-        <ui-card title="Pendant la préparation : assurer la cohérence et le rythme" image="service_event_step2" isRowIcon>
-            <ul>
-                <li>Suivi des livrables créatifs (signalétique, supports, animations, visuels)</li>
-                <li>Gestion de la production et accompagnement des équipes</li>
-                <li>Mise en place du conducteur et anticipation du jour J</li>
-            </ul>
-        </ui-card>
-        <ui-card title="Pendant la préparation : assurer la cohérence et le rythme" image="service_event_step3" isRowIcon>
-            <ul>
-                <li>Présence sur place et supervision de l'ensemble des actions</li>
-                <li>Coordination des intervenants et prestataires</li>
-                <li>Gestion des imprévus et accompagnement des équipes jusqu'au dernier invité</li>
-            </ul>
-        </ui-card>
-    </div>
+    <ui-background>
+        <ng-container background-cards>
+            <ui-card image="services-event-1" imageAlt="Icone objectifs" type="small">
+                <ng-container card-title>
+                    Avant l'événement,
+                    <br />
+                    <span class="highlight-yellow">construire les bases solides</span>
+                </ng-container>
+                <ng-container card-content>
+                    <ul class="list">
+                        <li>Compréhension de vos besoins, de vos objectifs et de votre public</li>
+                        <li>Proposition conceptuelle et ligne directrice de l'événement</li>
+                        <li>Coordination des prestataires et gestion logistique</li>
+                        <li>Élaboration digitaux planning et suivi du budget</li>
+                    </ul>
+                </ng-container>
+            </ui-card>
 
-    <br /><br />
+            <ui-card image="services-event-2" imageAlt="Icone check" type="small">
+                <ng-container card-title>
+                    Pendant la préparation,
+                    <br />
+                    <span class="highlight-yellow">assurer la cohérence et le rythme</span>
+                </ng-container>
+                <ng-container card-content>
+                    <ul class="list">
+                        <li>Suivi des livrables créatifs (signalétique, supports, animations, visuels)</li>
+                        <li>Gestion de la production et accompagnement des équipes</li>
+                        <li>Mise en place du conducteur et anticipation du jour J</li>
+                    </ul>
+                </ng-container>
+            </ui-card>
 
-    <h2 uiTitle hasBackground size="large">Gestion de Projets de communication</h2>
+            <ui-card image="services-event-3" imageAlt="Icone motivation" type="small">
+                <ng-container card-title>
+                    Le jour J,
+                    <br />
+                    <span class="highlight-yellow">être votre bras droit</span>
+                </ng-container>
+                <ng-container card-content>
+                    <ul class="list">
+                        <li>Présence sur place et supervision de l'ensemble des actions</li>
+                        <li>Coordination des intervenants et prestataires</li>
+                        <li>Gestion des imprévus et accompagnement des équipes jusqu'au dernier invité</li>
+                    </ul>
+                </ng-container>
+            </ui-card>
+        </ng-container>
+    </ui-background>
 
-    <ui-highlight>
+    <h2 uiTitle>
+        Gestion de projets <span class="highlight-yellow italic">communication</span>
+    </h2>
+
+    <ui-info>
         Un projet de communication réussi repose sur une stratégie claire et des actions  concrètes qui prennent vie au quotidien. 
         En tant que cheffe de projet communication freelance à Lyon, je pilote vos projets digitaux et print de A à Z :
         audit de votre  communication existante, élaboration de stratégie réseaux sociaux, création de  contenus (visuels, vidéos, rédaction web),
         animation de vos communautés et suivi  des performances. 
-    </ui-highlight>
+    </ui-info>
 
-    <div class="cards-container">
-        <ui-card title="Création de contenus" image="service_event_step1" isRowIcon>
-            <ul>
-                <li>Compréhension de vos besoins, de vos objectifs et de votre public</li>
-                <li>Proposition conceptuelle et ligne directrice de l'événement</li>
-                <li>Coordination des prestataires et gestion logistique</li>
-                <li>Élaboration du planning et suivi du budget</li>
-            </ul>
-        </ui-card>
-        <ui-card title="Graphisme" image="service_event_step2" isRowIcon>
-            <ul>
-                <li>Suivi des livrables créatifs (signalétique, supports, animations, visuels)</li>
-                <li>Gestion de la production et accompagnement des équipes</li>
-                <li>Mise en place du conducteur et anticipation du jour J</li>
-            </ul>
-        </ui-card>
-    </div>
+    <ui-background>
+        <ng-container background-cards>
+            <ui-card image="services-com-1" imageAlt="Icone création contenu" type="small">
+                <ng-container card-title>Création de contenus</ng-container>
+                <ng-container card-content>
+                    <ul class="list">
+                        <li>Visuels et rédaction de post réseaux sociaux,</li>
+                        <li>Contenus web (artciles, actualités...),</li>
+                        <li>Création / gestion de site web</li>
+                        <li>Newsletters,</li>
+                        <li>Montage vidéos</li>
+                    </ul>
+                </ng-container>
+            </ui-card>
 
-    <ui-image imageName="engage" imageExt="svg" imageType="card" class="engage-image" />
+            <ui-card image="services-com-2" imageAlt="Icone graphisme" type="small">
+                <ng-container card-title>Graphisme</ng-container>
+                <ng-container card-content>
+                    <ul class="list">
+                        <li>Charte graphique,</li>
+                        <li>Création de supports print, plaquettes commerciales, affiches & flyers,</li>
+                        <li>Kakémonos & roll-up,</li>
+                        <li>Édition & mise en page</li>
+                    </ul>
+                </ng-container>
+            </ui-card>
+        </ng-container>
+    </ui-background>
 
-    <h2 uiTitle hasBackground isCenter size="large">Mon engagement</h2>
-    <p class="engage-text">
-        Vous permettre de vivre votre événement, pas de le gérer.
-        Vous restez concentré sur l'essentiel — vos invités, votre message, votre image.
-        Je m'occupe du reste, en toute discrétion et avec bienveillance.
-    </p>
-    <div class="engage-buttons">
-        <a uiButton routerLink="/contact">Prenons contact</a>
-        <a uiButton href="https://www.behance.net/" target="_blank">Mes projets</a>
-    </div>
+    <ui-background class="column-center" color="brown">
+        <h2 uiTitle isCenter background-title class="white">Mon <span class="pink italic">engagement</span></h2>
+        <p background-description>
+            Je souhaite piloter vos projets communication et événementiel comme s'ils étaient  les miens - avec rigueur,
+            créativité et un souci constant du détail - pour vous libérer du temps et de la charge mentale.
+        </p>
+        <ng-container background-footer>
+            <a uiButton routerLink="/contact">Prenons contact</a>
+            <a uiButton [routerLink]="properties.behanceLink">Mes projets</a>
+        </ng-container>
+    </ui-background>
 </ui-page-layout>
   

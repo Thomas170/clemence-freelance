@@ -10,6 +10,7 @@ import { UiToasterService } from './ui-toaster.service';
 })
 export class UiToasterComponent {
   message: string | null = null;
+  type: 'success' | 'error' | 'info' = 'info';
 
   constructor(private toaster: UiToasterService) {
     this.toaster.message$.subscribe((msg: string | null) => {

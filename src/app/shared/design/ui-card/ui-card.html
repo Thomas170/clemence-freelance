@@ -1,10 +1,20 @@
-<div class="card-border">
-    <div [class.row-icon]="isRowIcon()" class="header">
-        <ui-image [imageName]="image()" [imageType]="isRowIcon() ? 'icon' : 'card'" [imageAlt]="'Card ' + title()" class="card-image" imageExt="svg" />
-        <h3 uiTitle size="small" class="card-title" [class.row-title]="isRowIcon()">{{ title() }}</h3>
+<div class="card" [class.card--small]="type() === 'small'" [class.card--big]="type() === 'big'">
+    <div class="card__header">
+        @if (image()) {
+            <ui-image
+                class="card__image"
+                [imageName]="image()!"
+                imageExt="png"
+                [imageAlt]="imageAlt()"
+            />
+        }
+
+        <h3 class="card__title" uiTitle>
+            <ng-content select="[card-title]"></ng-content>
+        </h3>
     </div>
 
-    <div class="card-content" [class.row-content]="isRowIcon()">
-        <ng-content></ng-content>
+    <div class="card__content">
+        <ng-content select="[card-content]"></ng-content>
     </div>
 </div>

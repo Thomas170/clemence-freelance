@@ -1,2 +1,25 @@
-<ui-page-layout title="Contact">
+<ui-page-layout>
+    <ui-decor backgroundImage="contact-background" imageAlt="Clémence contact">
+        <ng-container card-title>Et si on prenait contact,</ng-container>
+        <ng-container card-subtitle>maintenant ?</ng-container>
+        <ng-container card-description>Que votre projet soit une simple idée ou déjà bien avancé, prenons le temps d'en parler (autour d'un café ? ☕️ ).</ng-container>
+    </ui-decor>
+
+    <h2 uiTitle>Prendre <span class="highlight-yellow italic">contact</span></h2>
+
+    <ui-background>
+        <div background-content>
+            <div class="form-row">
+                <ui-input placeholder="Nom" [(ngModel)]="formData.lastname" />
+                <ui-input placeholder="Email" [(ngModel)]="formData.email" />
+            </div>
+            <div class="form-row">
+                <ui-input placeholder="Prénom" [(ngModel)]="formData.firstname" />
+                <ui-input placeholder="Téléphone" [(ngModel)]="formData.phone" />
+            </div>
+            <ui-input type="textarea" placeholder="Message" [(ngModel)]="formData.message" />
+            <input type="text" style="display:none" [(ngModel)]="formData.website">
+        </div>
+        <button class="background-button" [disabled]="isSubmitting" background-footer uiButton (click)="onSubmit()">{{ isSubmitting ? 'Envoi...' : 'Envoyer' }}</button>
+    </ui-background>
 </ui-page-layout>

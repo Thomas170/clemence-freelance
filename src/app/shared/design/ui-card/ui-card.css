@@ -1,66 +1,96 @@
 :host {
-    background-color: rgb(255, 255, 255);
-    border-radius: 8px;
-    box-shadow: 2px 2px 8px 2px rgba(172, 172, 172, 0.25);
+    display: block;
+    height: 100%;
+}
+
+/* ======================
+   CARD BASE
+====================== */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--design-background);
+    border-radius: 12px;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* ======================
+   HEADER
+====================== */
+
+.card__header {
     display: flex;
     align-items: center;
+    gap: 40px;
+    width: 100%;
+}
+
+.card--big .card__header {
+    flex-direction: column;
     justify-content: center;
+    text-align: center;
+}
+
+.card--small .card__header {
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+/* ======================
+   IMAGE
+====================== */
+
+.card__image {
+    object-fit: contain;
+}
+
+.card--big .card__image {
+    width: 120px;
+    height: 120px;
+}
+
+.card--small .card__image {
+    width: 60px;
+    height: 60px;
+}
+
+/* ======================
+   TITLE
+====================== */
+
+.card__title {
+    font-style: italic;
+    font-weight: lighter;
+    width: fit-content;
+}
+
+.card--big .card__title {
+    margin: 40px 0;
+}
+
+.card--small .card__title {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* ======================
+   CONTENT
+====================== */
+
+.card__content {
+    margin: 20px 40px;
+    font-family: 'Cabin', sans-serif;
+    font-weight: lighter;
     flex: 1;
-    transition: all 0.3s ease;
+}
 
-    &:hover {
-        box-shadow: 3px 3px 8px 2px rgba(172, 172, 172, 0.35);
-        transform: scale(1.02);
-    }
+.card--big .card__content {
+    font-size: 20px;
+}
 
-    .card-border {
-        border: 1px solid var(--design-secondary);
-        height: calc(100% - 40px);
-        width: calc(100% - 40px);
-        margin: 20px 0;
-        border-radius: 8px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .header {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 20px;
-    }
-
-    .row-icon {
-        flex-direction: row;
-        gap: 2rem;
-        justify-content: space-between;
-    }
-
-    .card-image {
-        border-radius: 8px;
-        margin: 10px 0;
-        overflow: hidden;
-    }
-
-    .card-title {
-        margin: 20px 0 20px 0;
-    }
-
-    .row-title {
-        width: calc(100% - 100px);
-    }
-
-    .card-content {
-        padding: 20px 10px;
-        box-sizing: border-box;
-        text-align: left;
-        font-size: 18px;
-        font-family: 'SulphurPoint', sans-serif;
-    }
-
-    .row-content {
-        padding: 0 10px 20px 10px;
-    }
+.card--small .card__content {
+    font-size: 18px;
 }

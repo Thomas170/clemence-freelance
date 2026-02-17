@@ -1,26 +1,22 @@
 :host {
-    .cards-container {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-        align-items: stretch;
-        padding: 0 2rem;
-    }
-
-    .engage-text {
-        text-align: center;
-        font-size: 20px;
-    }
-
-    .engage-image {
-        margin-top: 2rem;
-    }
-
-    .engage-buttons {
+    .cards {
         display: flex;
-        justify-content: center;
+        justify-content: start;
+        gap: 40px;
+        width: 100%;
         align-items: center;
-        gap: 4rem;
+        flex-wrap: wrap;
+    }
+
+    .cards > * {
+        flex: 0 0 calc(50% - 20px);
+        height: 100%;
+    }
+
+    .list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
         width: 100%;
     }
 }
