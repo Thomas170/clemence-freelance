@@ -1,0 +1,30 @@
+<ui-page-layout>
+    <section class="hero">
+        <h1>Conseils et coulisses<br /><span class="pink italic">pour mieux communiquer</span></h1>
+        <p>
+            Événement d’entreprise, réseaux sociaux, site web, graphisme : des réponses concrètes
+            aux questions que se posent les entreprises.
+        </p>
+    </section>
+
+    <div class="categories" aria-hidden="true">
+        @for (category of categories; track category; let first = $first) {
+            <span class="category" [class.active]="first">{{ category }}</span>
+        }
+    </div>
+
+    <section class="empty">
+        <h2>Les premiers articles <span class="italic">arrivent bientôt</span> ✍️</h2>
+        <p>En attendant, une question sur votre projet ? Je vous réponds avec plaisir.</p>
+    </section>
+
+    <section class="cta">
+        <div>
+            <h2>Et si mon prochain projet,<br /><span class="italic pink">c’était le vôtre ?</span></h2>
+            <p class="small-text">
+                Que votre projet soit une simple idée ou déjà bien avancé, prenons le temps d'en parler (autour d'un café ? ☕️).
+            </p>
+        </div>
+        <a uiButton class="yellow-button" routerLink="/contact">Me contacter</a>
+    </section>
+</ui-page-layout>

@@ -1,0 +1,150 @@
+<ui-page-layout>
+    <section class="hero">
+        <h1>Des formules claires,<br /><span class="pink italic">adaptées à votre projet</span></h1>
+        <p>
+            Voici quelques repères de prix pour vous aider à vous projeter. Chaque projet est différent :
+            après un premier échange, je vous propose un devis ajusté à vos besoins 😉
+        </p>
+    </section>
+
+    <nav class="summary" aria-label="Formules">
+        @for (item of summary; track item.anchor) {
+            <a class="summary-row" [href]="'tarifs#' + item.anchor">
+                <span class="summary-label">{{ item.label }}</span>
+                <span class="summary-price">{{ item.price }}</span>
+                <span class="summary-arrow" aria-hidden="true">→</span>
+            </a>
+        }
+    </nav>
+
+    <!-- Événementiel -->
+    <section class="offer" id="evenementiel">
+        <header class="offer-header pink-bg">
+            <h2 class="italic">Événementiel</h2>
+            <p>Pour les entreprises qui souhaitent organiser un événement sans tout gérer seules.</p>
+        </header>
+        <div class="offer-body two-cols">
+            <div>
+                <p class="label">Inclus selon le niveau d’accompagnement</p>
+                <ul class="list">
+                    @for (item of eventIncluded; track item) { <li>{{ item }}</li> }
+                </ul>
+            </div>
+            <div class="panel pink-bg">
+                <h3>Niveaux d’accompagnement</h3>
+                <ul class="prices">
+                    @for (line of eventLevels; track line.label) {
+                        <li><span>{{ line.label }}</span><strong>{{ line.price }}</strong></li>
+                    }
+                </ul>
+                <p class="note">
+                    Prix de départ. Le prix final dépend notamment du nombre de participants, de la durée de l’événement,
+                    du nombre de prestataires et du niveau de responsabilité attendu.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Communication opérationnelle -->
+    <section class="offer" id="communication">
+        <header class="offer-header yellow-bg">
+            <h2 class="italic">Communication opérationnelle</h2>
+            <p>Pour les entreprises qui veulent structurer et faire vivre leur communication.</p>
+        </header>
+        <div class="offer-body">
+            <div class="two-cols">
+                <div class="panel light-bg formula">
+                    <h3>Formule de base</h3>
+                    <ul class="list">
+                        @for (item of comBase; track item) { <li>{{ item }}</li> }
+                    </ul>
+                    <p class="formula-price">À partir de <strong>350€</strong></p>
+                </div>
+                <div class="panel yellow-bg formula">
+                    <h3>Avec accompagnement <span class="italic">mensuel</span></h3>
+                    <p class="small-text">Pour les entreprises qui souhaitent une aide régulière :</p>
+                    <ul class="list">
+                        @for (item of comMonthly; track item) { <li>{{ item }}</li> }
+                    </ul>
+                    <p class="formula-price">À partir de <strong>450€</strong> / mois</p>
+                </div>
+            </div>
+            <div class="two-cols">
+                <div>
+                    <p class="label">Modules complémentaires possibles</p>
+                    <div class="tags">
+                        @for (module of comModules; track module) { <span class="tag">{{ module }}</span> }
+                    </div>
+                </div>
+                <div>
+                    <p class="label">Tarifs indicatifs des modules</p>
+                    <ul class="prices">
+                        @for (line of comModulePrices; track line.label) {
+                            <li><span>{{ line.label }}</span><strong>{{ line.price }}</strong></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Renfort -->
+    <section class="offer" id="renfort">
+        <header class="offer-header beige-bg">
+            <h2 class="italic">Renfort comm’ &amp; événementiel</h2>
+            <p>Pour les agences ou les entreprises qui ont besoin d’une personne supplémentaire sur une mission.</p>
+        </header>
+        <div class="offer-body two-cols">
+            <div>
+                <p class="label">Inclus selon les besoins</p>
+                <ul class="list columns">
+                    @for (item of renfortIncluded; track item) { <li>{{ item }}</li> }
+                </ul>
+            </div>
+            <div class="stack">
+                <div class="panel light-bg">
+                    <h3>Tarif <span class="italic">journalier</span></h3>
+                    <ul class="prices stacked">
+                        @for (line of renfortDaily; track line.label) {
+                            <li><span>{{ line.label }}</span><strong>{{ line.price }}</strong></li>
+                        }
+                    </ul>
+                </div>
+                <div class="panel brown-bg">
+                    <h3>Forfait <span class="italic yellow">mission longue</span></h3>
+                    <ul class="prices">
+                        @for (line of renfortLong; track line.label) {
+                            <li><span>{{ line.label }}</span><strong>{{ line.price }}</strong></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sur mesure -->
+    <section class="custom brown-bg" id="sur-mesure">
+        <div>
+            <p class="label yellow">Option</p>
+            <h2>Accompagnement<br /><span class="italic pink">sur mesure</span></h2>
+            <p class="small-text">Pour les projets qui combinent plusieurs besoins.</p>
+            <p class="custom-price">À partir de 225€ / jour</p>
+            <p class="small-text">Selon les priorités de la mission.</p>
+            <a uiButton class="yellow-button" routerLink="/contact">Demander un devis</a>
+        </div>
+        <ul class="custom-list">
+            @for (item of customItems; track item) { <li>{{ item }}</li> }
+        </ul>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta pink-bg">
+        <div>
+            <h2>Un pack vous parle ?<br /><span class="italic">Parlons-en</span></h2>
+            <p class="small-text">
+                Que votre projet soit une simple idée ou déjà bien avancé, prenons le temps d'en parler (autour d'un café ? ☕️).
+            </p>
+        </div>
+        <a uiButton class="brown-button" routerLink="/contact">Me contacter</a>
+    </section>
+</ui-page-layout>

@@ -1,9 +1,11 @@
-<a class="title" href="/">
-    <ui-image imageName="logo" [isFirst]="true" imageAlt="Logo Com' Clem png" class="logo" imageType="full" imageExt="png" />
+<a class="title" routerLink="/" aria-label="Accueil">
+    <img class="logo" src="/images/logo.png" alt="Logo Clem" width="564" height="159" loading="eager" fetchpriority="high" />
 </a>
 
 <nav class="links">
-    <a uiLink routerLink="/services">Mes services</a>
-    <a uiLink [href]="properties.behanceLink" target="_blank">Mes projets</a>
+    <a uiLink routerLink="/services" routerLinkActive="active">Services</a>
+    <a uiLink routerLink="/tarifs" routerLinkActive="active">Tarifs</a>
+    <a uiLink [href]="properties.behanceLink" target="_blank" rel="noopener noreferrer">Projets</a>
+    <a uiLink routerLink="/blog" routerLinkActive="active">Blog</a>
     <a uiButton class="contact" routerLink="/contact">Contact</a>
 </nav>
