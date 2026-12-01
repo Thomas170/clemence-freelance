@@ -23,10 +23,10 @@
 
     .contact {
         margin-left: 20px;
-        background-color: #00B4D8;
+        background-color: #E53935;
 
         &:hover {
-            background-color: #0096B7;
+            background-color: #C62828;
         }
     }
 
