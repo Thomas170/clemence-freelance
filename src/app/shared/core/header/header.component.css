@@ -23,6 +23,11 @@
 
     .contact {
         margin-left: 20px;
+        background-color: #00B4D8;
+
+        &:hover {
+            background-color: #0096B7;
+        }
     }
 
     @media (max-width: 768px) {
