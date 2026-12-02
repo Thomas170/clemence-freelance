@@ -18,10 +18,10 @@ export class PolitiqueConfidentialiteComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updateMetaTags({
-      title: 'Politique de confidentialité - Clémence Jomain, Freelance Communication & Événementiel à Lyon',
+      title: 'Politique de confidentialité | Clémence Jomain',
       description: 'Comment sont collectées et utilisées les données personnelles transmises via le site clemence-jomain.com.',
       keywords: 'politique de confidentialité, RGPD',
-      url: 'https://clemence-jomain.com/politique-de-confidentialite',
+      url: 'https://www.clemence-jomain.com/politique-de-confidentialite',
       image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'politique-de-confidentialite'
     });

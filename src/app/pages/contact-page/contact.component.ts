@@ -38,10 +38,10 @@ export class ContactComponent {
 
   ngOnInit() {
     this.seo.updateMetaTags({
-      title: 'Contact - Clémence, Freelance Communication & Événementiel à Lyon',
+      title: 'Contact | Clémence Jomain, freelance communication à Lyon',
       description: 'Un projet de communication ou d’événement à Lyon ? Parlons-en : formulaire de contact, e-mail et téléphone.',
       keywords: 'contact freelance communication lyon, chef de projet événementiel lyon, devis communication lyon',
-      url: 'https://clemence-jomain.com/contact',
+      url: 'https://www.clemence-jomain.com/contact',
       image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'contact'
     });

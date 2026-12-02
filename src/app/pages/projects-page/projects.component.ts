@@ -40,10 +40,10 @@ export class ProjectsComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updateMetaTags({
-      title: 'Réalisations - Clémence, Freelance Communication & Événementiel à Lyon',
+      title: 'Réalisations communication & événementiel | Clémence Jomain',
       description: 'Événements d’entreprise, réseaux sociaux, sites web, supports print : découvrez des missions de communication et d’événementiel réalisées à Lyon et en région lyonnaise.',
       keywords: 'réalisations freelance communication lyon, portfolio événementiel lyon, projets communication entreprise lyon',
-      url: 'https://clemence-jomain.com/projects',
+      url: 'https://www.clemence-jomain.com/projects',
       image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'projects'
     });

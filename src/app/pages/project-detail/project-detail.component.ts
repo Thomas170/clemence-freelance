@@ -39,10 +39,10 @@ export class ProjectDetailComponent {
         return;
       }
       this.seo.updateMetaTags({
-        title: `${project.name} - Réalisations | Clémence, Freelance Communication & Événementiel à Lyon`,
+        title: `${project.name} : réalisation | Clémence Jomain`,
         description: project.summary,
         keywords: 'réalisation freelance communication lyon, projet événementiel, ' + project.labels.join(', ').toLowerCase(),
-        url: `https://clemence-jomain.com/projects/${project.slug}`,
+        url: `https://www.clemence-jomain.com/projects/${project.slug}`,
         // Image de partage générale (JPG, compatible LinkedIn/WhatsApp)
         image: 'https://www.clemence-jomain.com/images/og-image.jpg',
         page: `projects/${project.slug}`

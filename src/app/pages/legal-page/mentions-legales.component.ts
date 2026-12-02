@@ -18,10 +18,10 @@ export class MentionsLegalesComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updateMetaTags({
-      title: 'Mentions légales - Clémence Jomain, Freelance Communication & Événementiel à Lyon',
+      title: 'Mentions légales | Clémence Jomain',
       description: 'Mentions légales du site clemence-jomain.com : éditeur, hébergeur, propriété intellectuelle.',
       keywords: 'mentions légales',
-      url: 'https://clemence-jomain.com/mentions-legales',
+      url: 'https://www.clemence-jomain.com/mentions-legales',
       image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'mentions-legales'
     });

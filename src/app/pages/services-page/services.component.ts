@@ -17,10 +17,10 @@ export class ServicesComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updateMetaTags({
-      title: 'Services - Clémence, Freelance Communication & Événementiel à Lyon',
+      title: 'Services communication & événementiel à Lyon | Clémence Jomain',
       description: 'Gestion de projets événementiels et communication à Lyon : séminaires, conventions, réseaux sociaux, contenus, site web et graphisme, du brief au jour J.',
       keywords: 'chef de projet événementiel lyon, freelance communication lyon, organisation séminaire lyon, création de contenus lyon, graphisme lyon',
-      url: 'https://clemence-jomain.com/services',
+      url: 'https://www.clemence-jomain.com/services',
       image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'services'
     });

@@ -110,10 +110,10 @@ export class TarifsComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updateMetaTags({
-      title: 'Tarifs - Clémence, Freelance Communication & Événementiel à Lyon',
+      title: 'Tarifs communication & événementiel à Lyon | Clémence Jomain',
       description: 'Des formules claires pour vos projets événementiels, de communication opérationnelle ou de renfort : repères de prix et devis ajusté à vos besoins.',
       keywords: 'tarif freelance communication lyon, prix chef de projet événementiel, tarif community manager lyon, renfort communication',
-      url: 'https://clemence-jomain.com/tarifs',
+      url: 'https://www.clemence-jomain.com/tarifs',
       image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'tarifs'
     });

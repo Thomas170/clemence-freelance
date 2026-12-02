@@ -18,10 +18,10 @@ export class BlogComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updateMetaTags({
-      title: 'Blog - Conseils communication & événementiel | Clémence, Freelance à Lyon',
+      title: 'Blog communication & événementiel | Clémence Jomain',
       description: 'Événement d’entreprise, réseaux sociaux, site web, graphisme : des réponses concrètes aux questions que se posent les entreprises.',
       keywords: 'blog communication lyon, conseils événementiel entreprise, conseils réseaux sociaux, site vitrine petite entreprise',
-      url: 'https://clemence-jomain.com/blog',
+      url: 'https://www.clemence-jomain.com/blog',
       image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'blog'
     });

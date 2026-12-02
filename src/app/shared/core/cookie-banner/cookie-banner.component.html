@@ -1,0 +1,13 @@
+@if (consent.bannerOpen()) {
+    <div class="banner" role="dialog" aria-live="polite" aria-label="Cookies">
+        <p>
+            🍪 J’utilise Google Analytics pour savoir combien de personnes visitent le site et quelles pages les intéressent.
+            Ces cookies ne sont déposés qu’avec votre accord.
+            <a routerLink="/politique-de-confidentialite">En savoir plus</a>
+        </p>
+        <div class="actions">
+            <button type="button" class="btn" (click)="consent.refuse()">Refuser</button>
+            <button type="button" class="btn" (click)="consent.accept()">Accepter</button>
+        </div>
+    </div>
+}
