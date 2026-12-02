@@ -59,10 +59,10 @@ export const PROJECTS: Project[] = [
 
     client: { name: 'Efalia', logo: '/images/client-efalia.png' },
     sector: 'Éditeur de solutions documentaires',
-    placeAndDate: 'Paris — 2026',
+    placeAndDate: 'Paris Expo Porte de Versailles, Hall 4 — 8 et 9 avril 2026',
     service: 'Coordination, supports, communication et logistique',
 
-    need: 'Comme chaque année, Efalia, éditeur de solutions documentaires, souhaitait être présent au salon Documation à Paris pour rencontrer ses prospects et clients. L’enjeu : que l’équipe arrive sereine sur le stand, avec tout le nécessaire.',
+    need: 'Comme chaque année, Efalia, éditeur de solutions documentaires, souhaitait être présent au salon Documation, les 8 et 9 avril 2026 à Paris Expo Porte de Versailles, pour rencontrer ses prospects et clients. L’enjeu : que l’équipe arrive sereine sur le stand, avec tout le nécessaire.',
     mission: {
       intro: 'J’ai coordonné l’ensemble du projet, de la préparation jusqu’au jour J :',
       tasks: [
