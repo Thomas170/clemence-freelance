@@ -1,0 +1,50 @@
+<ui-page-layout>
+    <article class="legal">
+        <h1>Mentions légales</h1>
+        <p class="update">Dernière mise à jour : {{ info.lastUpdate }}</p>
+
+        <h2>Éditeur du site</h2>
+        <p>
+            Le site clemence-jomain.com est édité par <strong>{{ info.name }}</strong>, {{ info.status }}.<br />
+            Adresse : {{ info.address }}<br />
+            SIRET : {{ info.siret }} — Code APE : {{ info.ape }}<br />
+            E-mail : <a [href]="'mailto:' + properties.email">{{ properties.email }}</a><br />
+            Téléphone : {{ info.phone }}<br />
+            TVA non applicable, article 293 B du Code général des impôts.
+        </p>
+
+        <h2>Directrice de la publication</h2>
+        <p>{{ info.name }}</p>
+
+        <h2>Hébergement</h2>
+        <p>
+            {{ info.host.name }}<br />
+            {{ info.host.address }}<br />
+            {{ info.host.contact }}
+        </p>
+
+        <h2>Propriété intellectuelle</h2>
+        <p>
+            L’ensemble des contenus de ce site (textes, visuels, photographies, logo CLEM, mise en page) est la propriété de
+            {{ info.name }}, sauf mention contraire. Toute reproduction, représentation ou diffusion, totale ou partielle, sans
+            autorisation écrite préalable est interdite.
+        </p>
+        <p>
+            Les logos et marques des clients présentés sur ce site restent la propriété de leurs titulaires respectifs et sont
+            affichés avec leur accord.
+        </p>
+
+        <h2>Responsabilité</h2>
+        <p>
+            Les informations publiées sur ce site sont fournies à titre indicatif et peuvent évoluer. Les tarifs présentés sont des
+            prix de départ : seul un devis personnalisé engage {{ info.name }}. Le site peut contenir des liens vers des sites
+            externes, sur lesquels {{ info.name }} n’exerce aucun contrôle.
+        </p>
+
+        <h2>Données personnelles</h2>
+        <p>
+            Les informations transmises via le formulaire de contact sont traitées conformément à la
+            <a routerLink="/politique-de-confidentialite">politique de confidentialité</a>.
+        </p>
+    </article>
+</ui-page-layout>

@@ -1,5 +1,5 @@
 @if (type() === 'textarea') {
-    <textarea class="textarea" [placeholder]="placeholder()" (input)="onInput($event)" [value]="value"></textarea>
+    <textarea class="textarea" [placeholder]="placeholder()" [attr.aria-label]="placeholder()" (input)="onInput($event)" (blur)="onTouched()" [value]="value"></textarea>
 } @else {
-    <input class="input" [type]="type()" [placeholder]="placeholder()" (input)="onInput($event)" [value]="value" />
+    <input class="input" [type]="type()" [placeholder]="placeholder()" [attr.aria-label]="placeholder()" (input)="onInput($event)" (blur)="onTouched()" [value]="value" />
 }

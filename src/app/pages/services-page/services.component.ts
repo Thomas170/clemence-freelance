@@ -1,32 +1,27 @@
-import { Component, inject } from '@angular/core';
-import { UiPageLayoutComponent } from "../../shared/design/ui-page-layout/ui-page-layout.component";
+import { Component, inject, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SeoService } from '../../services/seo.service';
-import { UiTitleDirective } from "../../shared/directives/ui-title.directive";
-import { UiButtonDirective } from "../../shared/directives/ui-button.directive";
-import { UiDecor } from "../../shared/design/ui-decor/ui-decor";
-import { UiInfo } from "../../shared/design/ui-highlight/ui-info";
-import { UiBackground } from "../../shared/design/ui-background/ui-background";
-import { UiCard } from "../../shared/design/ui-card/ui-card";
-import { PropertiesService } from '../../services/properties.service';
-import { RouterLink } from "@angular/router";
+import { UiPageLayoutComponent } from '../../shared/design/ui-page-layout/ui-page-layout.component';
+import { UiButtonDirective } from '../../shared/directives/ui-button.directive';
+import { UiFaq } from '../../shared/design/ui-faq/ui-faq';
+import { UiSlider } from '../../shared/design/ui-slider/ui-slider';
 
 @Component({
   selector: 'app-services',
-  imports: [UiPageLayoutComponent, UiTitleDirective, UiButtonDirective, UiDecor, UiInfo, UiBackground, UiCard, RouterLink],
+  imports: [UiPageLayoutComponent, UiButtonDirective, UiFaq, UiSlider, RouterLink],
   templateUrl: './services.component.html',
   styleUrl: './services.component.css'
 })
-export class ServicesComponent {
+export class ServicesComponent implements OnInit {
   private seo = inject(SeoService);
-  readonly properties = inject(PropertiesService);
 
   ngOnInit() {
     this.seo.updateMetaTags({
-      title: 'Clémence - Freelance Communication à Lyon | Stratégie Digitale',
-      description: 'Découvrez mes services en communication et mes réalisations à Lyon.',
-      keywords: 'freelance communication lyon, community manager lyon, stratégie digitale lyon, communication digitale rhône-alpes',
-      url: 'https://clemence-jomain.com',
-      image: 'https://clemence-jomain.com/me.png',
+      title: 'Services - Clémence, Freelance Communication & Événementiel à Lyon',
+      description: 'Gestion de projets événementiels et communication à Lyon : séminaires, conventions, réseaux sociaux, contenus, site web et graphisme, du brief au jour J.',
+      keywords: 'chef de projet événementiel lyon, freelance communication lyon, organisation séminaire lyon, création de contenus lyon, graphisme lyon',
+      url: 'https://clemence-jomain.com/services',
+      image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'services'
     });
   }

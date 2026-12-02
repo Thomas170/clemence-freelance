@@ -1,11 +1,16 @@
-<a class="title" routerLink="/" aria-label="Accueil">
+<a class="title" routerLink="/" aria-label="Accueil" (click)="closeMenu()">
     <img class="logo" src="/images/logo.png" alt="Logo Clem" width="564" height="159" loading="eager" fetchpriority="high" />
 </a>
 
-<nav class="links">
-    <a uiLink routerLink="/services" routerLinkActive="active">Services</a>
-    <a uiLink routerLink="/tarifs" routerLinkActive="active">Tarifs</a>
-    <a uiLink [href]="properties.behanceLink" target="_blank" rel="noopener noreferrer">Projets</a>
-    <a uiLink routerLink="/blog" routerLinkActive="active">Blog</a>
-    <a uiButton class="contact" routerLink="/contact">Contact</a>
+<button type="button" class="menu-toggle" [class.open]="menuOpen()" (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()" aria-controls="main-nav" [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'">
+    <span></span><span></span><span></span>
+</button>
+
+<nav id="main-nav" class="links" [class.open]="menuOpen()">
+    <a uiLink routerLink="/services" routerLinkActive="active" (click)="closeMenu()">Services</a>
+    <a uiLink routerLink="/tarifs" routerLinkActive="active" (click)="closeMenu()">Tarifs</a>
+    <a uiLink routerLink="/projects" routerLinkActive="active" (click)="closeMenu()">Projets</a>
+    <a uiLink routerLink="/blog" routerLinkActive="active" (click)="closeMenu()">Blog</a>
+    <a uiButton class="contact" routerLink="/contact" (click)="closeMenu()">Contact</a>
 </nav>

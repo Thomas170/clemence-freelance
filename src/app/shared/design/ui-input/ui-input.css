@@ -1,29 +1,38 @@
 :host {
     width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
+
+    .input,
+    .textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid transparent;
+        background-color: var(--design-background);
+        font-family: 'Cabin', sans-serif;
+        font-size: 18px;
+        color: black;
+        outline: none;
+        transition: border-color 0.2s ease;
+
+        &::placeholder {
+            color: black;
+        }
+
+        &:focus {
+            border-color: var(--design-grey);
+        }
+    }
 
     .input {
-        width: 100%;
-        height: 32px;
-        padding: 12px 32px;
-        border-radius: 16px;
-        font-size: 16px;
-        border: none;
-        font-family: 'Cabin', 'sans-serif';
-        background-color: var(--design-background);
+        height: 53px;
+        padding: 0 22px;
+        border-radius: 9px;
     }
 
     .textarea {
-        width: 100%;
-        height: 150px;
-        padding: 32px 32px;
-        border-radius: 16px;
-        font-size: 16px;
-        border: none;
+        height: 223px;
+        padding: 26px 29px;
+        border-radius: 17px;
         resize: none;
-        font-family: 'Cabin', 'sans-serif';
-        background-color: var(--design-background);
     }
 }

@@ -1,57 +1,76 @@
 <ui-page-layout>
-    <ui-decor backgroundImage="home-background" buttonValue="Contactez-moi" link="/contact" imageAlt="Clémence interview communication" >
-        <ng-container card-title>Com' Clem 2<br/>communication et événementiel</ng-container>
-        <ng-container card-subtitle>basée à Lyon</ng-container>
-    </ui-decor>
-
-    <h2 uiTitle>Votre chargée de projets<br/>
-        <span class="highlight-yellow italic">communication et événementiel</span>, Lyon
-    </h2>
-
-    <div class="about-me">
-        <ui-image imageName="about-me" imageExt="png" imageAlt="Portrait Clémence" class="about-me-image" />
-        <div class="about-me-content">
-            <p class="margin-0">Freelance spécialisée en communication et événementiel à Lyon, je vous accompagne dans la création et le pilotage de vos projets. De l'organisation d'événements professionnels à la structuration de votre stratégie digitale, je mets mon expertise au service de votre image de marque et de vos objectifs.</p>
-            <p class="big-text">
-                Débordé(e) et besoin d'un pilote
-                <br />
-                <span class="italic">pour vos projets communication ?</span>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Votre cheffe de projet communication &amp; événementiel à Lyon</h1>
+            <p>
+                Freelance spécialisée en communication et événementiel à Lyon, je vous accompagne dans la création et le pilotage de vos projets.
+                De l'organisation d'événements professionnels à la structuration de votre stratégie digitale, je mets mon expertise au service
+                de votre image de marque et de vos objectifs.
             </p>
-            <p class="big-text">
-                Motivé(e) mais en quête
-                <br />
-                <span class="italic">d'expertise créative et stratégique ?</span>
-            </p>
-            <a uiButton routerLink="/contact">Discutons de votre projet</a>
+            <div class="hero-actions">
+                <a uiButton routerLink="/services">Découvrir mes services</a>
+                <a uiButton class="outline-button" routerLink="/contact">Prenons un café</a>
+            </div>
         </div>
-    </div>
+        <ui-image class="hero-portrait" imageName="about-me" imageExt="webp" imageAlt="Portrait de Clémence Jomain" [isFirst]="true" />
+    </section>
 
-    <ui-background>
-        <h2 background-title uiTitle>Découvrez <span class="highlight-white italic">mes services</span></h2>
+    <!-- Profils -->
+    <section class="profiles">
+        <div class="profile pink-bg">
+            <p class="label">Vous êtes...</p>
+            <p class="profile-text">Débordé(e) et besoin d’un <span class="italic">pilote pour vos projets communication ?</span></p>
+        </div>
+        <div class="profile yellow-bg">
+            <p class="label">Ou plutôt...</p>
+            <p class="profile-text">Motivé(e) mais en quête <span class="italic">d’expertise créative et stratégique ?</span></p>
+        </div>
+    </section>
 
-        <ng-container background-cards>
-            <ui-card image="marketing-evenementiel-icon" imageAlt="Icone service événementiel" type="big">
-                <ng-container card-title>Événementiel</ng-container>
-                <ng-container card-content>
-                    Vous organisez un événement ?<br/><br/>
-                    Séminaires, conventions, team building, inaugurations, festivals, lancements de produits... Je prends en charge la gestion complète de vos événements professionnels en région lyonnaise :<br/>
+    <!-- Références -->
+    <section class="clients">
+        <p class="label">Ils m’ont fait confiance</p>
+        <div class="client-logos">
+            <div class="client-logo">
+                <img src="/images/client-efalia.png" alt="Efalia" width="421" height="127" loading="lazy" class="efalia" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services full-bleed beige-bg">
+        <div class="section-inner">
+            <h2 class="centered">Découvrez <span class="italic highlight">mes services</span></h2>
+            <a class="text-link centered-link" routerLink="/tarifs">Voir les packs et tarifs --&gt;</a>
+
+            <ui-slider class="service-cards" [count]="2" gap="18px" label="service">
+                <article class="service-card">
+                    <span class="tag pink-bg">Événementiel</span>
+                    <h3>Vous organisez un <span class="italic">événement ?</span></h3>
+                    <p>
+                        Séminaires, conventions, team building, inaugurations, festivals, lancements de produits… Je prends en charge la gestion
+                        complète de vos événements professionnels en région lyonnaise :
+                    </p>
                     <ul>
                         <li>Élaboration du concept et du cahier des charges</li>
                         <li>Sélection et coordination des prestataires événementiels</li>
                         <li>Planification et rétroplanning détaillé</li>
-                        <li>Communication et promotion de l'événement (invitations, réseaux sociaux, relations presse)</li>
+                        <li>Communication et promotion de l’événement (invitations, réseaux sociaux, relations presse)</li>
                         <li>Coordination opérationnelle le jour J</li>
                     </ul>
-                    <br/><br/>
-                    Résultat : des événements d'entreprise clé en main, parfaitement orchestrés, qui laissent une empreinte positive auprès de vos invités.
-                </ng-container>
-            </ui-card>
+                    <p class="result pink-soft-bg">
+                        <strong>Résultat</strong> : des événements d'entreprise clé en main, parfaitement orchestrés, qui laissent une empreinte positive auprès de vos invités.
+                    </p>
+                    <a class="text-link" routerLink="/services" fragment="evenementiel">En savoir plus sur l’événementiel <span aria-hidden="true">→</span></a>
+                </article>
 
-            <ui-card image="social-media-marketing" imageAlt="Icone service communication" type="big">
-                <ng-container card-title>Communication</ng-container>
-                <ng-container card-content>
-                    Stratégie définie, reste à l'appliquer ?<br/><br/>
-                    En tant que cheffe de projet communication freelance à Lyon, je prends en charge l'exécution opérationnelle de vos actions :<br/>
+                <article class="service-card">
+                    <span class="tag yellow-bg">Communication</span>
+                    <h3>Stratégie définie, reste <span class="italic">à l’appliquer ?</span></h3>
+                    <p>
+                        En tant que cheffe de projet communication freelance à Lyon, je prends en charge l'exécution opérationnelle de vos actions :
+                    </p>
                     <ul>
                         <li>Pilotage de projets communication (print, digital, événementiel)</li>
                         <li>Production et diffusion de contenus sur tous vos canaux</li>
@@ -59,17 +78,58 @@
                         <li>Animation quotidienne de vos réseaux sociaux</li>
                         <li>Reporting et analyse de performance</li>
                     </ul>
-                    <br/><br/>
-                    Résultat : votre stratégie prend vie concrètement, avec un suivi rigoureux et des résultats tangibles.
-                </ng-container>
-            </ui-card>
-        </ng-container>
+                    <p class="result yellow-soft-bg">
+                        <strong>Résultat</strong> : votre stratégie prend vie concrètement, avec un suivi rigoureux et des résultats tangibles.
+                    </p>
+                    <a class="text-link" routerLink="/services" fragment="communication">En savoir plus sur la communication <span aria-hidden="true">→</span></a>
+                </article>
+            </ui-slider>
 
-        <a class="background-button" background-footer uiButton routerLink="/services">En savoir plus</a>
-    </ui-background>
+        </div>
+    </section>
 
-    <ui-background class="column-center" color="brown">
-        <h2 uiTitle isCenter background-title class="white">Et si nous travaillons,<br/><span class="pink italic">ensemble ?</span></h2>
-        <button background-footer uiButton (click)="openMail()">Envoyer un e-mail</button>
-    </ui-background>
+    <!-- Témoignages : la section s'affiche dès qu'il y a au moins un témoignage dans home.component.ts -->
+    @if (testimonials.length) {
+        <section class="testimonials">
+            <div class="section-head">
+                <h2>Ils en parlent <span class="italic">mieux que moi</span></h2>
+                <a class="text-link" routerLink="/projects">Voir les réalisations <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="testimonial-cards">
+                @for (testimonial of testimonials; track testimonial.name; let i = $index) {
+                    <figure class="testimonial">
+                        <span class="quote-mark" [class.yellow]="i % 2 === 1" aria-hidden="true">“</span>
+                        <blockquote>{{ testimonial.text }}</blockquote>
+                        <figcaption>
+                            <strong>{{ testimonial.name }}</strong><br />
+                            {{ testimonial.role }}
+                        </figcaption>
+                    </figure>
+                }
+            </div>
+        </section>
+    }
+
+    <!-- Engagement -->
+    <section class="commitment full-bleed brown-bg">
+        <div class="section-inner">
+            <p class="commitment-title">Mon engagement</p>
+            <p class="commitment-text">
+                Je souhaite piloter vos projets communication et événementiel <span class="italic pink">comme s'ils étaient les miens</span>
+                — avec rigueur, créativité et un souci constant du détail — pour vous libérer du temps et de la charge mentale.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta pink-bg">
+        <div>
+            <h2>Et si on prenait contact,<br /><span class="italic">maintenant ?</span></h2>
+            <p>Que votre projet soit une simple idée ou déjà bien avancé, prenons le temps d'en parler (autour d'un café ? ☕️).</p>
+        </div>
+        <a uiButton class="brown-button" routerLink="/contact">Me contacter</a>
+    </section>
+
+    <!-- FAQ -->
+    <ui-faq />
 </ui-page-layout>

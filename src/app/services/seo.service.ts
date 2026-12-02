@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, DOCUMENT } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 type MetaConfig = {
@@ -16,6 +16,8 @@ type MetaConfig = {
 export class SeoService {
   private meta = inject(Meta);
   private title = inject(Title);
+  private document = inject(DOCUMENT);
+  private readonly defaultImage = 'https://www.clemence-jomain.com/images/og-image.jpg';
 
   updateMetaTags(config: MetaConfig) {
     this.title.setTitle(config.title);
@@ -32,12 +34,7 @@ export class SeoService {
       });
     }
 
-    if (config.page) {
-      this.meta.updateTag({ 
-        name: 'canonical', 
-        href: 'https://www.clemence-jomain.com/' + config.page
-      });
-    }
+    this.setCanonical('https://www.clemence-jomain.com/' + (config.page ?? ''));
 
     // Open Graph (Facebook, LinkedIn)
     this.meta.updateTag({ 
@@ -53,12 +50,9 @@ export class SeoService {
       content: 'website' 
     });
     
-    if (config.image) {
-      this.meta.updateTag({ 
-        property: 'og:image', 
-        content: config.image 
-      });
-    }
+    const image = config.image || this.defaultImage;
+    this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ name: 'twitter:image', content: image });
 
     if (config.url) {
       this.meta.updateTag({ 
@@ -80,5 +74,15 @@ export class SeoService {
       name: 'twitter:description', 
       content: config.description 
     });
+  }
+
+  private setCanonical(url: string) {
+    let link = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = this.document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(link);
+    }
+    link.setAttribute('href', url);
   }
 }

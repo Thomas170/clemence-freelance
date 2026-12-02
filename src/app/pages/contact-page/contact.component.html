@@ -1,25 +1,60 @@
 <ui-page-layout>
-    <ui-decor backgroundImage="contact-background" imageAlt="Clémence contact">
-        <ng-container card-title>Et si on prenait contact,</ng-container>
-        <ng-container card-subtitle>maintenant ?</ng-container>
-        <ng-container card-description>Que votre projet soit une simple idée ou déjà bien avancé, prenons le temps d'en parler (autour d'un café ? ☕️ ).</ng-container>
-    </ui-decor>
+    <section class="hero">
+        <h1>Et si on prenait contact<br /><span class="italic pink">maintenant ?</span></h1>
+    </section>
 
-    <h2 uiTitle>Prendre <span class="highlight-yellow italic">contact</span></h2>
+    <section class="contact">
+        <aside class="contact-side">
+            <p class="intro">
+                Que votre projet soit une simple idée ou déjà bien avancé, prenons le temps d'en parler (autour d'un café ? ☕️ ).
+            </p>
 
-    <ui-background>
-        <div background-content>
-            <div class="form-row">
-                <ui-input placeholder="Nom" [(ngModel)]="formData.lastname" />
-                <ui-input placeholder="Email" [(ngModel)]="formData.email" />
+            <div class="contact-card">
+                <div class="contact-item">
+                    <p class="contact-label">E-mail</p>
+                    <a [href]="'mailto:' + properties.email">{{ properties.email }}</a>
+                </div>
+                <div class="contact-item">
+                    <p class="contact-label">Téléphone</p>
+                    <a href="tel:+33649306866">06.49.30.68.66</a>
+                </div>
+                <div class="contact-item">
+                    <p class="contact-label">Zone</p>
+                    <p>Lyon et région lyonnaise</p>
+                </div>
+                <div class="contact-socials">
+                    <a [href]="properties.instagramLink" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a [href]="properties.linkedinLink" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
             </div>
-            <div class="form-row">
-                <ui-input placeholder="Prénom" [(ngModel)]="formData.firstname" />
-                <ui-input placeholder="Téléphone" [(ngModel)]="formData.phone" />
+
+            <!-- Témoignage : s'affiche dès que la propriété « testimonial » est renseignée dans contact.component.ts -->
+            @if (testimonial; as t) {
+                <figure class="testimonial">
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <blockquote>{{ t.text }}</blockquote>
+                    <figcaption>{{ t.author }}</figcaption>
+                </figure>
+            }
+        </aside>
+
+        <form class="contact-form" (ngSubmit)="onSubmit()">
+            <h2>Parlons de <span class="italic">votre projet</span></h2>
+            <div class="form-grid">
+                <ui-input placeholder="Nom" name="lastname" [(ngModel)]="formData.lastname" />
+                <ui-input placeholder="E-mail" type="email" name="email" [(ngModel)]="formData.email" />
+                <ui-input placeholder="Prénom" name="firstname" [(ngModel)]="formData.firstname" />
+                <ui-input placeholder="Téléphone" type="tel" name="phone" [(ngModel)]="formData.phone" />
+                <ui-input class="full" type="textarea" placeholder="Message" name="message" [(ngModel)]="formData.message" />
             </div>
-            <ui-input type="textarea" placeholder="Message" [(ngModel)]="formData.message" />
-            <input type="text" style="display:none" [(ngModel)]="formData.website">
-        </div>
-        <button class="background-button" [disabled]="isSubmitting" background-footer uiButton (click)="onSubmit()">{{ isSubmitting ? 'Envoi...' : 'Envoyer' }}</button>
-    </ui-background>
+            <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" [(ngModel)]="formData.website">
+            <button type="submit" class="send-button" [disabled]="isSubmitting">{{ isSubmitting ? 'Envoi...' : 'Envoyer' }}</button>
+            <p class="privacy-note">
+                Vos informations servent uniquement à répondre à votre demande.
+                <a routerLink="/politique-de-confidentialite">En savoir plus</a>
+            </p>
+        </form>
+    </section>
+
+    <ui-faq />
 </ui-page-layout>

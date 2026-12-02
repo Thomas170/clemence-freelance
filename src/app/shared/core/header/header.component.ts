@@ -1,8 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { UiLinkDirective } from "../../directives/ui-link.directive";
 import { UiButtonDirective } from "../../directives/ui-button.directive";
-import { PropertiesService } from '../../../services/properties.service';
 
 @Component({
   selector: 'app-header',
@@ -12,5 +11,18 @@ import { PropertiesService } from '../../../services/properties.service';
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
-  readonly properties = inject(PropertiesService);
+  readonly menuOpen = signal(false);
+
+  toggleMenu() {
+    this.menuOpen.update(open => !open);
+  }
+
+  closeMenu() {
+    this.menuOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.closeMenu();
+  }
 }

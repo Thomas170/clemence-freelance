@@ -88,4 +88,24 @@
             padding: 32px;
         }
     }
+
+    /* Téléphone */
+    @media (max-width: 768px) {
+        ui-page-layout { gap: 40px; }
+        .hero p { font-size: 15px; }
+        .categories {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            margin: -16px -20px 0;
+            padding: 0 20px 2px;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar { display: none; }
+        }
+        .category { font-size: 14px; padding: 6px 14px; white-space: nowrap; flex-shrink: 0; }
+        .empty { padding: 36px 20px; }
+        .empty h2 { font-size: 22px; }
+        .cta { padding: 28px 22px; border-radius: 22px; gap: 20px; }
+        .cta h2 { font-size: 24px; }
+    }
 }

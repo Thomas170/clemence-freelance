@@ -1,22 +1,55 @@
-<div class="row-around first-row">
-    <div class="column-left column-footer">
-        <p class="contact-value" (click)="copy('0649306866', 'Numéro de téléphone')">Téléphone : 06.49.30.68.66</p>
-        <p class="contact-value" (click)="copy('clemence.jomain@icloud.com', 'Email')">Email : clemence.jomain{{'@'}}icloud.com</p>
+<div class="footer-inner">
+    <div class="footer-cta">
+        <p class="footer-cta-title">Un projet en tête ? <span class="italic pink">Parlons-en</span></p>
+        <a class="footer-cta-button" routerLink="/contact">Prendre contact</a>
     </div>
 
-    <div class="row-center gap-30 column-footer">
-        <a class="media" [href]="behance" target="_blank" rel="noopener noreferrer">
-            <ui-image imageName="behance" imageExt="png" imageAlt="Icone Behance" />
-        </a>
+    <div class="footer-main">
+        <div class="footer-brand">
+            <a routerLink="/" aria-label="Accueil">
+                <img class="footer-logo" src="/images/logo-jaune.png" alt="Logo Clem" width="417" height="118" loading="lazy" />
+            </a>
+            <p>Freelance en communication et événementiel, à Lyon</p>
+            <div class="footer-socials">
+                <a class="social" [href]="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <img src="/images/instagram.svg" alt="" width="24" height="24" loading="lazy" />
+                </a>
+                <a class="social" [href]="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <img src="/images/linkedin.png" alt="" width="159" height="159" loading="lazy" />
+                </a>
+            </div>
+        </div>
 
-        <!--<a class="media" [href]="youtube" target="_blank" rel="noopener noreferrer">
-            <ui-image imageName="youtube" imageExt="png" imageAlt="Icone Youtube" />
-        </a>-->
+        <nav class="footer-col" aria-label="Navigation">
+            <p class="footer-col-title">Navigation</p>
+            <a routerLink="/">Accueil</a>
+            <a routerLink="/services">Services</a>
+            <a routerLink="/tarifs">Tarifs</a>
+            <a routerLink="/projects">Réalisations</a>
+            <a routerLink="/blog">Blog</a>
+            <a routerLink="/contact">Contact</a>
+        </nav>
 
-        <a class="media" [href]="linkedin" target="_blank" rel="noopener noreferrer">
-            <ui-image imageName="linkedin" imageExt="png" imageAlt="Icone LinkedIn" />
-        </a>
+        <nav class="footer-col" aria-label="Services">
+            <p class="footer-col-title">Services</p>
+            <a routerLink="/tarifs" fragment="evenementiel">Événementiel</a>
+            <a routerLink="/tarifs" fragment="communication">Communication</a>
+            <a routerLink="/tarifs" fragment="renfort">Renfort pour agences</a>
+            <a routerLink="/tarifs" fragment="sur-mesure">Sur mesure</a>
+        </nav>
+
+        <div class="footer-col">
+            <p class="footer-col-title">Contact</p>
+            <button type="button" (click)="copy('0649306866', 'Numéro de téléphone')">06.49.30.68.66</button>
+            <button type="button" (click)="copy(properties.email, 'Email')">{{ properties.email }}</button>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© {{ year }} Clémence Jomain - Tous droits réservés</p>
+        <nav class="footer-legal" aria-label="Informations légales">
+            <a routerLink="/mentions-legales">Mentions légales</a>
+            <a routerLink="/politique-de-confidentialite">Politique de confidentialité</a>
+        </nav>
     </div>
 </div>
-
-<p class="copyright">© 2025 Clémence Jomain - Tous droits réservés</p>

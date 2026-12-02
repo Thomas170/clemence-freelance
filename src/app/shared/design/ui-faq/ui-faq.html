@@ -1,0 +1,18 @@
+<div class="faq-intro">
+    <span class="faq-tag">FAQ</span>
+    <h2 class="faq-title">Questions <span class="italic">fréquentes</span></h2>
+    <a class="faq-link" routerLink="/contact">Posez-moi vos questions --&gt;</a>
+</div>
+<ul class="faq-list">
+    @for (item of items; track item.question; let i = $index) {
+        <li class="faq-item">
+            <button type="button" class="faq-question" [attr.aria-expanded]="openIndex() === i" (click)="toggle(i)">
+                <span>{{ item.question }}</span>
+                <span class="faq-icon" [class.yellow]="i % 2 === 1" aria-hidden="true">{{ openIndex() === i ? '−' : '+' }}</span>
+            </button>
+            @if (openIndex() === i) {
+                <p class="faq-answer">{{ item.answer }}</p>
+            }
+        </li>
+    }
+</ul>

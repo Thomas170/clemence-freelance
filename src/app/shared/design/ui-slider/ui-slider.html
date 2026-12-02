@@ -1,0 +1,16 @@
+<div class="ui-slider-track" #track (scroll)="onScroll(track)">
+    <ng-content />
+</div>
+
+<div class="ui-slider-controls">
+    <button type="button" class="ui-slider-arrow" (click)="goTo(track, active() - 1)" [disabled]="active() === 0"
+            [attr.aria-label]="label() + ' précédent'">←</button>
+    <div class="ui-slider-dots">
+        @for (dot of dots(); track dot) {
+            <button type="button" class="ui-slider-dot" [class.active]="active() === dot" (click)="goTo(track, dot)"
+                    [attr.aria-label]="'Voir ' + label() + ' ' + (dot + 1)" [attr.aria-current]="active() === dot"></button>
+        }
+    </div>
+    <button type="button" class="ui-slider-arrow" (click)="goTo(track, active() + 1)" [disabled]="active() === count() - 1"
+            [attr.aria-label]="label() + ' suivant'">→</button>
+</div>

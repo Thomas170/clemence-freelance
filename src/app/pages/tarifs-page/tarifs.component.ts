@@ -3,12 +3,13 @@ import { RouterLink } from '@angular/router';
 import { UiPageLayoutComponent } from '../../shared/design/ui-page-layout/ui-page-layout.component';
 import { UiButtonDirective } from '../../shared/directives/ui-button.directive';
 import { SeoService } from '../../services/seo.service';
+import { UiFaq } from '../../shared/design/ui-faq/ui-faq';
 
 type PriceLine = { label: string; price: string };
 
 @Component({
   selector: 'app-tarifs',
-  imports: [UiPageLayoutComponent, UiButtonDirective, RouterLink],
+  imports: [UiPageLayoutComponent, UiButtonDirective, UiFaq, RouterLink],
   templateUrl: './tarifs.component.html',
   styleUrl: './tarifs.component.css'
 })
@@ -113,7 +114,7 @@ export class TarifsComponent implements OnInit {
       description: 'Des formules claires pour vos projets événementiels, de communication opérationnelle ou de renfort : repères de prix et devis ajusté à vos besoins.',
       keywords: 'tarif freelance communication lyon, prix chef de projet événementiel, tarif community manager lyon, renfort communication',
       url: 'https://clemence-jomain.com/tarifs',
-      image: 'https://clemence-jomain.com/me.png',
+      image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'tarifs'
     });
   }

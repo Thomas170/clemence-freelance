@@ -2,7 +2,7 @@
     <!--  created with Free Online Sitemap Generator www.xml-sitemaps.com  -->
     <url>
         <loc>https://www.clemence-jomain.com/</loc>
-        <lastmod>2025-10-24T19:46:01+00:00</lastmod>
+        <lastmod>2026-12-02</lastmod>
         <priority>1.0</priority>
     </url>
     <url>
@@ -20,5 +20,9 @@
     <url>
         <loc>https://www.clemence-jomain.com/blog</loc>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.clemence-jomain.com/contact</loc>
+        <priority>0.8</priority>
     </url>
 </urlset>

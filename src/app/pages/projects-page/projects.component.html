@@ -1,0 +1,67 @@
+<ui-page-layout>
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Des projets menés<br /><span class="italic pink">de l’idée au jour J</span></h1>
+        <p>
+            Événement d’entreprise, réseaux sociaux, site web, supports print... Découvrez quelques missions réalisées
+            pour des entreprises de Lyon et de la région lyonnaise.
+        </p>
+    </section>
+
+    <!-- Projets -->
+    <section class="projects">
+        <div class="filters" role="group" aria-label="Filtrer les projets">
+            @for (filter of filters; track filter.type) {
+                <button type="button" class="filter" [class.active]="activeFilter() === filter.type"
+                        [attr.aria-pressed]="activeFilter() === filter.type" (click)="activeFilter.set(filter.type)">
+                    {{ filter.label }}
+                </button>
+            }
+        </div>
+
+        @if (visibleProjects().length) {
+            <div class="project-grid">
+                @for (project of visibleProjects(); track project.title) {
+                    <article class="project-card">
+                        <div class="project-photo">
+                            @if (project.image) {
+                                <img [src]="'/images/projets/' + project.image" [alt]="project.imageAlt ?? project.title" loading="lazy" />
+                            }
+                        </div>
+                        <p class="project-label">{{ project.label }}</p>
+                        <h2 class="project-title">{{ project.title }}</h2>
+                        <p class="project-summary">{{ project.summary }}</p>
+                    </article>
+                }
+            </div>
+        } @else {
+            <p class="empty">
+                @if (projects.length) {
+                    Pas encore de projet dans cette catégorie… mais le vôtre pourrait être le premier !
+                } @else {
+                    Les réalisations arrivent très bientôt ici. En attendant, parlons de votre projet !
+                }
+            </p>
+        }
+    </section>
+
+    <!-- Témoignage -->
+    @if (testimonial; as t) {
+        <section class="testimonial full-bleed">
+            <blockquote>{{ t.text }}</blockquote>
+            <p>{{ t.name }} - {{ t.role }}</p>
+        </section>
+    }
+
+    <!-- CTA -->
+    <section class="cta">
+        <div>
+            <h2>Et si mon prochain projet,<br /><span class="italic pink">c’était le vôtre ?</span></h2>
+            <p>Que votre projet soit une simple idée ou déjà bien avancé, prenons le temps d'en parler (autour d'un café ? ☕️).</p>
+        </div>
+        <a uiButton class="yellow-button" routerLink="/contact">Me contacter</a>
+    </section>
+
+    <!-- FAQ -->
+    <ui-faq />
+</ui-page-layout>

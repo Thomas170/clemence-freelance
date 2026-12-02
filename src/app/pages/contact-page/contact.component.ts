@@ -1,18 +1,17 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { UiPageLayoutComponent } from "../../shared/design/ui-page-layout/ui-page-layout.component";
 import { SeoService } from '../../services/seo.service';
-import { UiDecor } from "../../shared/design/ui-decor/ui-decor";
-import { UiTitleDirective } from "../../shared/directives/ui-title.directive";
-import { UiBackground } from "../../shared/design/ui-background/ui-background";
-import { UiButtonDirective } from "../../shared/directives/ui-button.directive";
 import { UiInput } from "../../shared/design/ui-input/ui-input";
 import { HttpClient } from '@angular/common/http';
 import { UiToasterService } from '../../shared/design/ui-toaster/ui-toaster.service';
+import { UiFaq } from '../../shared/design/ui-faq/ui-faq';
+import { PropertiesService } from '../../services/properties.service';
 
 @Component({
   selector: 'app-contact',
-  imports: [UiPageLayoutComponent, UiDecor, UiTitleDirective, UiBackground, UiButtonDirective, UiInput, FormsModule],
+  imports: [UiPageLayoutComponent, UiInput, UiFaq, FormsModule, RouterLink],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css'
 })
@@ -20,6 +19,11 @@ export class ContactComponent {
   private seo = inject(SeoService);
   private http = inject(HttpClient);
   readonly uiToasterService = inject(UiToasterService);
+
+  readonly properties = inject(PropertiesService);
+
+  /** Témoignage affiché sous les coordonnées (masqué tant qu'il est vide). Ex. : { text: '...', author: 'Prénom Nom, Fonction, Entreprise' } */
+  readonly testimonial: { text: string; author: string } | null = null;
 
   isSubmitting = false;
 
@@ -34,11 +38,11 @@ export class ContactComponent {
 
   ngOnInit() {
     this.seo.updateMetaTags({
-      title: 'Clémence - Freelance Communication à Lyon | Stratégie Digitale',
-      description: 'Découvrez mes projets en communication et mes réalisations à Lyon.',
-      keywords: 'freelance communication lyon, community manager lyon, stratégie digitale lyon, communication digitale rhône-alpes',
-      url: 'https://clemence-jomain.com',
-      image: 'https://clemence-jomain.com/me.png',
+      title: 'Contact - Clémence, Freelance Communication & Événementiel à Lyon',
+      description: 'Un projet de communication ou d’événement à Lyon ? Parlons-en : formulaire de contact, e-mail et téléphone.',
+      keywords: 'contact freelance communication lyon, chef de projet événementiel lyon, devis communication lyon',
+      url: 'https://clemence-jomain.com/contact',
+      image: 'https://www.clemence-jomain.com/images/og-image.jpg',
       page: 'contact'
     });
   }

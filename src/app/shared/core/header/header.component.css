@@ -3,6 +3,7 @@
     display: flex;
     align-items: center;
     height: 100px;
+    position: relative;
 
     .title {
         display: flex;
@@ -32,13 +33,81 @@
         margin-left: 24px;
     }
 
+    .menu-toggle {
+        display: none;
+    }
+
     @media (max-width: 768px) {
+        height: 72px;
+        margin-bottom: 8px;
+
         .logo {
-            width: 120px;
+            width: 96px;
+        }
+
+        .menu-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            margin-left: auto;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            box-sizing: border-box;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 21;
+
+            span {
+                display: block;
+                height: 2px;
+                width: 100%;
+                border-radius: 2px;
+                background-color: var(--design-grey);
+                transition: transform 0.3s ease, opacity 0.3s ease;
+            }
+
+            &.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+            &.open span:nth-child(2) { opacity: 0; }
+            &.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
         }
 
         .links {
-            display: none;
+            position: absolute;
+            top: 64px;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            padding: 16px 20px 22px;
+            background-color: var(--design-background);
+            border: 1px solid rgba(76, 61, 45, 0.15);
+            border-radius: 17px;
+            box-shadow: 0 12px 30px rgba(76, 61, 45, 0.12);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+
+            &.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .ui-link {
+                margin-left: 0;
+                padding: 8px 0;
+                font-size: 18px;
+            }
+        }
+
+        .contact {
+            margin: 12px 0 0;
         }
     }
 }

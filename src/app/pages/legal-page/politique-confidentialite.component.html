@@ -1,0 +1,75 @@
+<ui-page-layout>
+    <article class="legal">
+        <h1>Politique de confidentialité</h1>
+        <p class="update">Dernière mise à jour : {{ info.lastUpdate }}</p>
+
+        <h2>Responsable du traitement</h2>
+        <p>
+            {{ info.name }}, {{ info.status }} — {{ info.address }}.<br />
+            Contact : <a [href]="'mailto:' + properties.email">{{ properties.email }}</a>
+        </p>
+
+        <h2>Données collectées</h2>
+        <p>Lorsque vous utilisez le formulaire de contact, les données suivantes sont collectées :</p>
+        <ul>
+            <li>nom et prénom ;</li>
+            <li>adresse e-mail ;</li>
+            <li>numéro de téléphone ;</li>
+            <li>le contenu de votre message.</li>
+        </ul>
+        <p>Les mêmes types de données peuvent être collectés si vous me contactez directement par e-mail ou par téléphone.</p>
+
+        <h2>Pourquoi ces données sont utilisées</h2>
+        <p>
+            Vos données servent uniquement à répondre à votre demande, à vous proposer un devis et, le cas échéant, à assurer le
+            suivi de notre collaboration. Elles ne sont ni vendues, ni louées, ni utilisées à des fins de prospection sans votre accord.
+        </p>
+        <p>
+            Ce traitement repose sur les mesures précontractuelles prises à votre demande (réponse à votre prise de contact) et,
+            en cas de collaboration, sur l’exécution du contrat.
+        </p>
+
+        <h2>Qui a accès à vos données</h2>
+        <p>
+            Vos données sont destinées uniquement à {{ info.name }}. Les messages envoyés via le formulaire sont enregistrés par
+            l’intermédiaire du service Google Forms (Google Ireland Limited / Google LLC). Google peut traiter certaines données
+            en dehors de l’Union européenne ; ces transferts sont encadrés par les garanties prévues par le RGPD (Data Privacy
+            Framework UE–États-Unis et clauses contractuelles types).
+        </p>
+        <p>
+            Le site est hébergé par {{ info.host.name }} (États-Unis), qui traite les données techniques de connexion (comme
+            l’adresse IP) nécessaires à l’affichage du site, dans le cadre des mêmes garanties.
+        </p>
+
+        <h2>Durée de conservation</h2>
+        <p>
+            Les données liées à une prise de contact sont conservées au maximum 3 ans après le dernier échange. Si une
+            collaboration a lieu, les données nécessaires sont conservées le temps de la relation, puis pendant la durée imposée
+            par les obligations légales (par exemple 10 ans pour les factures).
+        </p>
+
+        <h2>Vos droits</h2>
+        <p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez des droits suivants sur vos données :</p>
+        <ul>
+            <li>droit d’accès, de rectification et d’effacement ;</li>
+            <li>droit à la limitation du traitement et droit d’opposition ;</li>
+            <li>droit à la portabilité de vos données.</li>
+        </ul>
+        <p>
+            Pour exercer ces droits, écrivez à <a [href]="'mailto:' + properties.email">{{ properties.email }}</a>.
+            Une réponse vous sera apportée dans un délai d’un mois. Si vous estimez que vos droits ne sont pas respectés, vous pouvez
+            adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a>).
+        </p>
+
+        <h2>Cookies</h2>
+        <p>
+            Ce site n’utilise aucun cookie publicitaire ni outil de mesure d’audience. Aucun consentement n’est donc demandé
+            lors de votre visite.
+        </p>
+
+        <h2>Plus d’informations</h2>
+        <p>
+            Pour les informations sur l’éditeur et l’hébergeur du site, consultez les <a routerLink="/mentions-legales">mentions légales</a>.
+        </p>
+    </article>
+</ui-page-layout>
