@@ -21,17 +21,18 @@
 
         @if (visibleProjects().length) {
             <div class="project-grid">
-                @for (project of visibleProjects(); track project.title) {
-                    <article class="project-card">
+                @for (project of visibleProjects(); track project.slug) {
+                    <a class="project-card" [routerLink]="['/projects', project.slug]">
                         <div class="project-photo">
                             @if (project.image) {
                                 <img [src]="'/images/projets/' + project.image" [alt]="project.imageAlt ?? project.title" loading="lazy" />
                             }
                         </div>
-                        <p class="project-label">{{ project.label }}</p>
+                        <p class="project-label">{{ project.labels[0] }}</p>
                         <h2 class="project-title">{{ project.title }}</h2>
                         <p class="project-summary">{{ project.summary }}</p>
-                    </article>
+                        <span class="project-link">Voir le projet <span aria-hidden="true">→</span></span>
+                    </a>
                 }
             </div>
         } @else {

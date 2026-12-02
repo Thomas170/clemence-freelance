@@ -4,21 +4,7 @@ import { SeoService } from '../../services/seo.service';
 import { UiPageLayoutComponent } from '../../shared/design/ui-page-layout/ui-page-layout.component';
 import { UiButtonDirective } from '../../shared/directives/ui-button.directive';
 import { UiFaq } from '../../shared/design/ui-faq/ui-faq';
-
-type ProjectType = 'evenementiel' | 'communication' | 'site-web' | 'graphisme';
-
-type Project = {
-  /** Filtre auquel le projet appartient */
-  type: ProjectType;
-  /** Étiquette affichée au-dessus du titre (ex. « Réseaux sociaux ») */
-  label: string;
-  title: string;
-  /** Phrase courte : client, besoin, résultat */
-  summary: string;
-  /** Nom du fichier image dans public/images/projets/ (ex. 'salon-documation.jpg') */
-  image?: string;
-  imageAlt?: string;
-};
+import { PROJECTS, ProjectType } from './projects.data';
 
 type Testimonial = { text: string; name: string; role: string };
 
@@ -39,18 +25,8 @@ export class ProjectsComponent implements OnInit {
     { type: 'graphisme', label: 'Graphisme' },
   ];
 
-  /**
-   * Réalisations affichées sur la page. Exemple :
-   * {
-   *   type: 'evenementiel',
-   *   label: 'Événementiel',
-   *   title: 'Titre accrocheur, idéalement avec un chiffre',
-   *   summary: 'Client, besoin, résultat en une phrase.',
-   *   image: 'nom-du-fichier.jpg',
-   *   imageAlt: 'Description de la photo',
-   * },
-   */
-  readonly projects: Project[] = [];
+  /** Les projets sont définis dans projects.data.ts */
+  readonly projects = PROJECTS;
 
   /** Témoignage mis en avant sous les projets (masqué tant qu'il est vide). */
   readonly testimonial: Testimonial | null = null;

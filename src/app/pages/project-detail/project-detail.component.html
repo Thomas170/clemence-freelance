@@ -1,0 +1,128 @@
+@if (project(); as p) {
+<ui-page-layout>
+    <!-- En-tête -->
+    <section class="intro">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a routerLink="/">Accueil</a> / <a routerLink="/projects">Réalisations</a> / <span>{{ p.name }}</span>
+        </nav>
+        <div class="tags">
+            @for (label of p.labels; track label; let first = $first) {
+                <span class="tag" [class.yellow]="!first">{{ label }}</span>
+            }
+        </div>
+        <h1>
+            @if (p.titleHighlight && p.title.endsWith(p.titleHighlight)) {
+                {{ p.title.slice(0, p.title.length - p.titleHighlight.length) }}<br /><span class="italic pink">{{ p.titleHighlight }}</span>
+            } @else {
+                {{ p.title }}
+            }
+        </h1>
+        <p class="summary">{{ p.summary }}</p>
+    </section>
+
+    @if (p.image) {
+        <img class="hero-photo" [src]="'/images/projets/' + p.image" [alt]="p.imageAlt ?? p.title" fetchpriority="high" />
+    }
+
+    <!-- Informations clés -->
+    <dl class="facts">
+        <div>
+            <dt>Client</dt>
+            <dd>
+                @if (p.client.logo) {
+                    <img class="client-logo" [src]="p.client.logo" [alt]="p.client.name" />
+                } @else {
+                    {{ p.client.name }}
+                }
+            </dd>
+        </div>
+        <div>
+            <dt>Secteur</dt>
+            <dd>{{ p.sector }}</dd>
+        </div>
+        @if (p.placeAndDate) {
+            <div>
+                <dt>Lieu et date</dt>
+                <dd>{{ p.placeAndDate }}</dd>
+            </div>
+        }
+        <div>
+            <dt>Prestation</dt>
+            <dd>{{ p.service }}</dd>
+        </div>
+    </dl>
+
+    <!-- 01 Le besoin -->
+    <section class="step">
+        <h2>01 - Le besoin</h2>
+        <p>{{ p.need }}</p>
+    </section>
+
+    <!-- 02 Ma mission -->
+    <section class="step">
+        <h2>02 - Ma mission</h2>
+        <div>
+            <p>{{ p.mission.intro }}</p>
+            <ul>
+                @for (task of p.mission.tasks; track task) {
+                    <li>{{ task }}</li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    @if (p.gallery?.length) {
+        <ui-slider class="gallery" [count]="p.gallery!.length" [columns]="3" label="photo">
+            @for (photo of p.gallery; track photo.src) {
+                <img class="gallery-photo" [src]="'/images/projets/' + photo.src" [alt]="photo.alt" loading="lazy" />
+            }
+        </ui-slider>
+    }
+
+    <!-- 03 Résultat -->
+    <section class="step">
+        <h2>03 - {{ p.stats?.length ? 'Résultats' : 'Résultat' }}</h2>
+        <p>{{ p.result }}</p>
+    </section>
+
+    @if (p.stats?.length) {
+        <div class="stats">
+            @for (stat of p.stats; track stat.label) {
+                <div class="stat">
+                    <strong>{{ stat.value }}</strong> {{ stat.label }}
+                </div>
+            }
+        </div>
+    }
+
+    @if (p.testimonial; as t) {
+        <figure class="testimonial">
+            <blockquote>{{ t.text }}</blockquote>
+            <figcaption>{{ t.author }}</figcaption>
+        </figure>
+    }
+
+    <!-- Suite -->
+    <section class="next full-bleed">
+        <div class="next-inner" [class.single]="!nextProject()">
+            <div class="similar">
+                <h2>Un projet <span class="italic">similaire ?</span></h2>
+                <p>Ce type de mission correspond au {{ p.pack.label }}.</p>
+                <div class="similar-actions">
+                    <a uiButton class="outline-button" routerLink="/tarifs" [fragment]="p.pack.anchor">Voir le pack</a>
+                    <a uiButton class="brown-button" routerLink="/contact">Me contacter</a>
+                </div>
+            </div>
+            @if (nextProject(); as n) {
+                <a class="next-project" [routerLink]="['/projects', n.slug]">
+                    <span class="next-label">Projet suivant</span>
+                    <span class="next-title">{{ n.title }}</span>
+                    <span class="next-link">Voir le projet --&gt;</span>
+                </a>
+            }
+        </div>
+    </section>
+
+    <ui-faq />
+</ui-page-layout>
+}
