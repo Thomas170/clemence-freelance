@@ -33,8 +33,8 @@ export const ARTICLES: Article[] = [
     seoTitle: 'Rétroplanning salon professionnel : de J-12 mois à l’après-salon | Clémence Jomain',
     seoDescription: 'Préparer un salon professionnel sans stress : mon rétroplanning de cheffe de projet événementiel, de l’inscription un an avant au bilan après le salon.',
     keywords: 'rétroplanning salon professionnel, préparer un salon professionnel, organiser un stand, logistique salon, cheffe de projet événementiel Lyon',
-    image: '/images/projets/salon-documation.webp',
-    imageAlt: 'Clémence sur le stand Efalia au salon Documation',
+    image: '/images/blog/retroplanning-salon.webp',
+    imageAlt: 'Illustration : fiche de rétroplanning d’un salon professionnel, de J-12 mois à l’après-salon',
     content: `
 <h2>Un salon, ça se prépare souvent un an à l’avance</h2>
 <p>Un salon professionnel réussi se joue bien avant l’ouverture des portes. Chaque année, je coordonne la présence d’Efalia sur des salons comme Documation à Paris ou le COTER Club. Et, quand on prépare une venue sur ces gros salons, la première action démarre souvent douze mois avant le jour J.</p>
