@@ -117,27 +117,34 @@
 
     /* Carte autrice */
     .author {
+        display: flex;
+        align-items: center;
+        gap: 18px;
         background-color: var(--design-secondary);
         border-radius: 17px;
-        padding: 30px 40px;
+        padding: 20px 28px;
 
-        p { margin: 0 0 4px; }
+        img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        p { margin: 0; font-size: 16px; }
 
         a {
-            display: inline-block;
-            margin-top: 16px;
+            margin-left: 6px;
             color: inherit;
             font-weight: 700;
-            font-size: 14px;
+            white-space: nowrap;
             text-decoration: none;
             border-bottom: 1px solid var(--design-grey);
-            padding-bottom: 2px;
 
             &:hover { opacity: 0.7; }
         }
     }
-
-    .author-name { font-size: 22px; }
 
     /* À lire aussi */
     .full-bleed {
@@ -216,7 +223,9 @@
         .lead { font-size: 15px; }
         .cover { aspect-ratio: 4 / 3; margin-top: -8px; border-radius: 16px; }
         .toc { padding: 20px; }
-        .author { padding: 24px 22px; }
+        .author { padding: 18px; gap: 14px; }
+        .author img { width: 52px; height: 52px; }
+        .author p { font-size: 15px; }
         .full-bleed { padding: 40px 0; }
         .related-inner { padding: 0 20px; }
         .related-inner h2 { font-size: 28px; margin-bottom: 22px; }
@@ -307,7 +316,7 @@
     margin: 40px 0;
 }
 
-:host .article-content ::ng-deep .cta-box h3 {
+:host .article-content ::ng-deep .cta-box-title {
     font-family: 'LibreBaskerville', serif;
     font-weight: 400;
     font-size: 28px;
@@ -337,7 +346,21 @@
     margin: 48px 0;
 }
 
-:host .article-content ::ng-deep .encadre h2 { margin-top: 0; font-size: 26px; }
+:host .article-content ::ng-deep h3 {
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.25;
+    color: var(--design-grey);
+    margin: 36px 0 14px;
+}
+
+:host .article-content ::ng-deep h4 {
+    font-weight: 700;
+    font-size: 18px;
+    margin: 28px 0 10px;
+}
+
+:host .article-content ::ng-deep .encadre h3 { margin-top: 0; }
 
 :host .article-content ::ng-deep .encadre p:last-child { margin-bottom: 0; }
 
@@ -345,7 +368,8 @@
     :host .article-content { font-size: 15px; }
     :host .article-content ::ng-deep h2 { font-size: 25px; margin-top: 40px; }
     :host .article-content ::ng-deep .cta-box { padding: 26px 22px; }
-    :host .article-content ::ng-deep .cta-box h3 { font-size: 22px; }
+    :host .article-content ::ng-deep .cta-box-title { font-size: 22px; }
+    :host .article-content ::ng-deep h3 { font-size: 21px; }
     :host .article-content ::ng-deep .encadre { padding: 22px 20px; }
     :host .article-content ::ng-deep .highlight { padding: 14px 18px; }
 }

@@ -45,10 +45,13 @@ export class ArticleComponent {
     const a = this.article();
     if (!a) return { main: '', highlight: '' };
     if (a.titleHighlight && a.title.endsWith(a.titleHighlight)) {
-      return { main: a.title.slice(0, a.title.length - a.titleHighlight.length).replace(/[,\s]+$/, ''), highlight: a.titleHighlight };
+      return { main: a.title.slice(0, a.title.length - a.titleHighlight.length).replace(/\s+$/, ''), highlight: a.titleHighlight };
     }
     return { main: a.title, highlight: '' };
   });
+
+  /** Libellé du fil d'Ariane (sans ponctuation finale) */
+  readonly breadcrumbLabel = computed(() => this.titleParts().main.replace(/[,:\s]+$/, ''));
 
   /** Contenu avec une ancre sur chaque titre h2, et sommaire correspondant (hors encadrés) */
   private readonly parsed = computed(() => {

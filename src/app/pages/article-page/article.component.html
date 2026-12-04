@@ -3,13 +3,13 @@
     <!-- En-tête -->
     <section class="intro">
         <nav class="breadcrumb" aria-label="Fil d'Ariane">
-            <a routerLink="/">Accueil</a> / <a routerLink="/blog">Blog</a> / <span>{{ titleParts().main }}</span>
+            <a routerLink="/">Accueil</a> / <a routerLink="/blog">Blog</a> / <span>{{ breadcrumbLabel() }}</span>
         </nav>
         <span class="tag">{{ a.categoryLabel }}</span>
         <h1>
             {{ titleParts().main }}
             @if (titleParts().highlight) {
-                <br /><span class="italic pink">{{ titleParts().highlight }}</span>
+                <span class="italic pink">{{ titleParts().highlight }}</span>
             }
         </h1>
         <p class="lead">{{ a.summary }}</p>
@@ -35,9 +35,11 @@
 
             <!-- Carte autrice -->
             <aside class="author">
-                <p class="author-name">Clem</p>
-                <p>Freelance en communication et événementiel à Lyon. Je pilote vos projets comme s’ils étaient les miens.</p>
-                <a routerLink="/contact">Prendre contact <span aria-hidden="true">→</span></a>
+                <img src="/images/about-me.webp" alt="" width="64" height="64" loading="lazy" />
+                <p>
+                    Écrit par <strong>Clémence</strong>, cheffe de projet communication &amp; événementiel à Lyon.
+                    <a routerLink="/contact">Me contacter <span aria-hidden="true">→</span></a>
+                </p>
             </aside>
         </div>
     </div>

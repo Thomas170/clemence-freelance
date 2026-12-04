@@ -84,7 +84,7 @@ export const ARTICLES: Article[] = [
 <p>L’objectif : que l’équipe n’ait plus qu’à échanger avec les visiteurs le jour J.</p>
 
 <div class="cta-box">
-  <h3>Un salon à préparer, sans y laisser toute votre énergie ?</h3>
+  <p class="cta-box-title">Un salon à préparer, sans y laisser toute votre énergie ?</p>
   <p>L’organisation de salons fait partie de mon accompagnement événementiel : je peux tout piloter de A à Z, ou seulement les étapes qui vous pèsent.</p>
   <a class="cta-box-button" href="/tarifs#evenementiel">Voir les tarifs</a>
 </div>
@@ -127,7 +127,7 @@ export const ARTICLES: Article[] = [
 <p>Et la boucle recommence : la réinscription n’est jamais très loin.</p>
 
 <aside class="encadre">
-  <h2>Premier salon ou deux salons en même temps ?</h2>
+  <h3>Premier salon ou deux salons en même temps ?</h3>
   <p><strong>Si c’est votre premier salon</strong>, gardez le même rétroplanning, mais lisez le guide de l’exposant en entier dès réception. Toutes les dates butoirs y sont, et les découvrir trop tard coûte cher.</p>
   <p><strong>Si vous menez deux salons de front</strong>, comme moi avec Documation et le COTER Club pour l’édition 2027, prenez un peu plus d’avance. Les périodes de préparation se chevauchent, et les urgences arrivent en même temps. Un planning unique, avec les dates des deux salons et deux semaines de marge partout, évite bien des sueurs froides.</p>
 </aside>
