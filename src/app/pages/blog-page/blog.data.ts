@@ -5,6 +5,8 @@ export type Article = {
   category: ArticleCategory;
   categoryLabel: string;
   title: string;
+  /** Fin du titre affichée en rose italique, sur une nouvelle ligne */
+  titleHighlight?: string;
   /** Date de publication au format AAAA-MM-JJ */
   date: string;
   readingTime: string;
@@ -24,6 +26,7 @@ export const ARTICLES: Article[] = [
     category: 'evenementiel',
     categoryLabel: 'Événementiel',
     title: 'Préparer un salon professionnel : le rétroplanning d’une cheffe de projet, de J-12 mois à l’après-salon',
+    titleHighlight: 'de J-12 mois à l’après-salon',
     date: '2026-12-04',
     readingTime: '7 min de lecture',
     summary: 'Inscription, stand, commandes, colis, kit de survie et bilan : mon rétroplanning pour préparer un salon professionnel sans mauvaise surprise.',
@@ -79,6 +82,12 @@ export const ARTICLES: Article[] = [
   <li>briefer l’équipe sur les messages clés et les rendez-vous déjà calés.</li>
 </ul>
 <p>L’objectif : que l’équipe n’ait plus qu’à échanger avec les visiteurs le jour J.</p>
+
+<div class="cta-box">
+  <h3>Un salon à préparer, sans y laisser toute votre énergie ?</h3>
+  <p>L’organisation de salons fait partie de mon accompagnement événementiel : je peux tout piloter de A à Z, ou seulement les étapes qui vous pèsent.</p>
+  <a class="cta-box-button" href="/tarifs#evenementiel">Voir les tarifs</a>
+</div>
 
 <h2>La logistique des colis : mon pire cauchemar</h2>
 <p>Soyons honnêtes : une fois sur trois, j’ai un colis perdu. Même quand tout est prévu.</p>

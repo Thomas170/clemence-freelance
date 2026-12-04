@@ -3,30 +3,62 @@
     <!-- En-tête -->
     <section class="intro">
         <nav class="breadcrumb" aria-label="Fil d'Ariane">
-            <a routerLink="/">Accueil</a> / <a routerLink="/blog">Blog</a> / <span>{{ a.categoryLabel }}</span>
+            <a routerLink="/">Accueil</a> / <a routerLink="/blog">Blog</a> / <span>{{ titleParts().main }}</span>
         </nav>
         <span class="tag">{{ a.categoryLabel }}</span>
-        <h1>{{ a.title }}</h1>
-        <p class="meta">
-            Par Clémence Jomain · <time [attr.datetime]="a.date">{{ dateLabel() }}</time> · {{ a.readingTime }}
-        </p>
+        <h1>
+            {{ titleParts().main }}
+            @if (titleParts().highlight) {
+                <br /><span class="italic pink">{{ titleParts().highlight }}</span>
+            }
+        </h1>
+        <p class="lead">{{ a.summary }}</p>
     </section>
 
     <img class="cover" [src]="a.image" [alt]="a.imageAlt" fetchpriority="high" />
 
-    <!-- Contenu -->
-    <article class="article-content" [innerHTML]="a.content" (click)="onContentClick($event)"></article>
+    <!-- Sommaire + contenu -->
+    <div class="article-body">
+        @if (toc().length) {
+            <nav class="toc" aria-label="Sommaire">
+                <p class="toc-title">Sommaire</p>
+                <ol>
+                    @for (item of toc(); track item.id) {
+                        <li><a [routerLink]="[]" [fragment]="item.id">{{ item.label }}</a></li>
+                    }
+                </ol>
+            </nav>
+        }
 
-    <!-- CTA -->
-    <section class="cta">
-        <div>
-            <h2>Un salon ou un événement<br /><span class="italic pink">à préparer ?</span></h2>
-            <p>Que votre projet soit une simple idée ou déjà bien avancé, prenons le temps d'en parler (autour d'un café ? ☕️).</p>
+        <div class="article-main">
+            <article class="article-content" [innerHTML]="contentHtml()" (click)="onContentClick($event)"></article>
+
+            <!-- Carte autrice -->
+            <aside class="author">
+                <p class="author-name">Clem</p>
+                <p>Freelance en communication et événementiel à Lyon. Je pilote vos projets comme s’ils étaient les miens.</p>
+                <a routerLink="/contact">Prendre contact <span aria-hidden="true">→</span></a>
+            </aside>
         </div>
-        <a uiButton class="yellow-button" routerLink="/contact">Me contacter</a>
-    </section>
+    </div>
 
-    <a class="back" routerLink="/blog"><span aria-hidden="true">←</span> Tous les articles</a>
+    <!-- À lire aussi -->
+    @if (related().length) {
+        <section class="related full-bleed">
+            <div class="related-inner">
+                <h2>À lire aussi…</h2>
+                <div class="related-grid">
+                    @for (r of related(); track r.slug) {
+                        <a class="related-card" [routerLink]="['/blog', r.slug]">
+                            <p class="related-label">{{ r.categoryLabel }}</p>
+                            <h3>{{ r.title }}</h3>
+                            <span class="related-link">Lire l’article <span aria-hidden="true">→</span></span>
+                        </a>
+                    }
+                </div>
+            </div>
+        </section>
+    }
 
     <!-- FAQ -->
     <ui-faq />
