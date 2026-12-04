@@ -7,15 +7,36 @@
         </p>
     </section>
 
-    <div class="categories" aria-hidden="true">
-        @for (category of categories; track category; let first = $first) {
-            <span class="category" [class.active]="first">{{ category }}</span>
-        }
-    </div>
+    <section class="articles">
+        <div class="categories" role="group" aria-label="Filtrer les articles">
+            @for (category of categories; track category.value) {
+                <button type="button" class="category" [class.active]="activeCategory() === category.value"
+                        [attr.aria-pressed]="activeCategory() === category.value" (click)="activeCategory.set(category.value)">
+                    {{ category.label }}
+                </button>
+            }
+        </div>
 
-    <section class="empty">
-        <h2>Les premiers articles <span class="italic">arrivent bientôt</span> ✍️</h2>
-        <p>En attendant, une question sur votre projet ? Je vous réponds avec plaisir.</p>
+        @if (visibleArticles().length) {
+            <div class="article-grid">
+                @for (article of visibleArticles(); track article.slug) {
+                    <a class="article-card" [routerLink]="['/blog', article.slug]">
+                        <div class="article-photo">
+                            <img [src]="article.image" [alt]="article.imageAlt" loading="lazy" />
+                        </div>
+                        <p class="article-label">{{ article.categoryLabel }} · {{ article.readingTime }}</p>
+                        <h2 class="article-title">{{ article.title }}</h2>
+                        <p class="article-summary">{{ article.summary }}</p>
+                        <span class="article-link">Lire l’article <span aria-hidden="true">→</span></span>
+                    </a>
+                }
+            </div>
+        } @else {
+            <div class="empty">
+                <h2>De nouveaux articles <span class="italic">arrivent bientôt</span> ✍️</h2>
+                <p>En attendant, une question sur votre projet ? Je vous réponds avec plaisir.</p>
+            </div>
+        }
     </section>
 
     <section class="cta">

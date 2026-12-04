@@ -21,17 +21,82 @@
         gap: 12px;
     }
 
+    .articles {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
     .category {
-        border: 1px solid var(--design-grey);
+        background-color: white;
+        border: 1.5px solid var(--design-grey);
         border-radius: 100px;
         padding: 6px 18px;
+        font-family: 'Cabin', sans-serif;
         font-size: 15px;
-        font-weight: 500;
+        font-weight: 700;
+        color: var(--design-grey);
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover { background-color: var(--design-background-footer); }
     }
 
     .category.active {
         background-color: var(--design-grey);
         color: var(--design-background);
+    }
+
+    .article-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 56px 34px;
+    }
+
+    .article-card {
+        display: flex;
+        flex-direction: column;
+        color: inherit;
+        text-decoration: none;
+
+        img { transition: transform 0.4s ease; }
+        &:hover img { transform: scale(1.04); }
+        &:hover .article-link { opacity: 0.7; }
+    }
+
+    .article-photo {
+        aspect-ratio: 884 / 663;
+        border-radius: 17px;
+        background-color: var(--design-background-footer);
+        overflow: hidden;
+        margin-bottom: 18px;
+
+        img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    }
+
+    .article-label {
+        margin: 0;
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    .article-title {
+        font-weight: 400;
+        font-size: 19px;
+        margin: 4px 0 10px;
+    }
+
+    .article-summary { margin: 0; font-size: 15px; }
+
+    .article-link {
+        margin-top: 12px;
+        width: fit-content;
+        font-weight: 700;
+        font-size: 12px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--design-brown);
+        transition: opacity 0.3s ease;
     }
 
     .empty {
@@ -82,6 +147,7 @@
     }
 
     @media (max-width: 1024px) {
+        .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .cta {
             flex-direction: column;
             align-items: flex-start;
@@ -103,6 +169,8 @@
             &::-webkit-scrollbar { display: none; }
         }
         .category { font-size: 14px; padding: 6px 14px; white-space: nowrap; flex-shrink: 0; }
+        .article-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+        .articles { gap: 24px; }
         .empty { padding: 36px 20px; }
         .empty h2 { font-size: 22px; }
         .cta { padding: 28px 22px; border-radius: 22px; gap: 20px; }

@@ -1,0 +1,34 @@
+@if (article(); as a) {
+<ui-page-layout>
+    <!-- En-tête -->
+    <section class="intro">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a routerLink="/">Accueil</a> / <a routerLink="/blog">Blog</a> / <span>{{ a.categoryLabel }}</span>
+        </nav>
+        <span class="tag">{{ a.categoryLabel }}</span>
+        <h1>{{ a.title }}</h1>
+        <p class="meta">
+            Par Clémence Jomain · <time [attr.datetime]="a.date">{{ dateLabel() }}</time> · {{ a.readingTime }}
+        </p>
+    </section>
+
+    <img class="cover" [src]="a.image" [alt]="a.imageAlt" fetchpriority="high" />
+
+    <!-- Contenu -->
+    <article class="article-content" [innerHTML]="a.content" (click)="onContentClick($event)"></article>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div>
+            <h2>Un salon ou un événement<br /><span class="italic pink">à préparer ?</span></h2>
+            <p>Que votre projet soit une simple idée ou déjà bien avancé, prenons le temps d'en parler (autour d'un café ? ☕️).</p>
+        </div>
+        <a uiButton class="yellow-button" routerLink="/contact">Me contacter</a>
+    </section>
+
+    <a class="back" routerLink="/blog"><span aria-hidden="true">←</span> Tous les articles</a>
+
+    <!-- FAQ -->
+    <ui-faq />
+</ui-page-layout>
+}
